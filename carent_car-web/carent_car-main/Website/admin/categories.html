@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý hãng xe | Carent Admin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #e5e6e7;
+        margin: 0;
+        overflow-x: hidden;
+        color: #2a2a2a;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #0e1117, #1a1d24);
+        color: #d3d6dc;
+        padding-top: 30px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+      .sidebar h4 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 800;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: transparent;
+        background: linear-gradient(145deg, #c0c0c0, #fff, #b30021);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+        cursor: default;
+        transition: all 0.4s ease;
+      }
+      .sidebar h4:hover {
+        text-shadow: 0 0 6px rgba(255, 200, 200, 0.4),
+          0 0 12px rgba(255, 255, 255, 0.3), 0 0 24px rgba(255, 180, 200, 0.25);
+        transform: scale(1.03);
+        filter: brightness(1.15);
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #aab0b9;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 10px;
+        margin: 4px 10px;
+        transition: 0.3s;
+        font-weight: 400;
+        font-size: 0.93rem;
+        letter-spacing: 0.3px;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #2b3142;
+        color: #fff;
+        transform: translateX(4px);
+        font-weight: 500;
+      }
+      .content {
+        margin-left: 260px;
+        padding: 30px;
+        min-height: 100vh;
+        background: #f5f5f7;
+        border-radius: 16px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 16px 24px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      #btnAddNew {
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 10px;
+        background: #800020;
+        color: #fff;
+        border: none;
+        box-shadow: 0 6px 15px rgba(128, 0, 32, 0.3);
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      #btnAddNew:hover {
+        background: #a00030;
+        transform: translateY(-2px);
+      }
+      .table {
+        width: 100%;
+        border-collapse: separate !important;
+        border-spacing: 0;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .table thead {
+        background: linear-gradient(90deg, #800020, #c00040);
+        color: #fff !important;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .table thead th {
+        padding: 14px 20px !important;
+        text-align: left;
+      }
+      .table tbody tr {
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .table tbody tr:hover {
+        background: #fff0f2;
+        transform: scale(1.02);
+        box-shadow: 0 2px 12px rgba(128, 0, 32, 0.1);
+      }
+      .table td {
+        padding: 14px 20px !important;
+        color: #3b1f24;
+        vertical-align: middle;
+      }
+      .table .btn {
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-edit {
+        background: #007bff;
+        color: #fff;
+        margin-right: 6px;
+      }
+      .btn-edit:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+      }
+      .btn-delete {
+        background: #dc3545;
+        color: #fff;
+      }
+      .btn-delete:hover {
+        background: #a71d2a;
+        transform: translateY(-1px);
+      }
+      .badge {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      .badge.bg-success {
+        background: #28a745;
+        color: #fff;
+      }
+
+      .badge.bg-danger {
+        background: #dc3545;
+        color: #fff;
+      }
+      .modal-content {
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .modal-header {
+        background: linear-gradient(90deg, #800020, #c00040);
+        color: #fff;
+        border-bottom: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .modal-footer .btn {
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html" class="active"
+        ><i class="fas fa-car"></i> Hãng xe</a
+      >
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+    <div class="content">
+      <div class="topbar">
+        <h4>Danh sách hãng xe, Carent</h4>
+        <button id="btnAddNew">Thêm Hãng Xe</button>
+      </div>
+      <table class="table table-striped table-bordered align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th>ID</th>
+            <th>Tên hãng</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="catBody">
+          <tr>
+            <td>1</td>
+            <td>Audi</td>
+            <td><span class="badge bg-success">Hoạt động</span></td>
+            <td>
+              <button class="btn btn-edit">Sửa</button>
+              <button class="btn btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Porsche</td>
+            <td><span class="badge bg-success">Hoạt động</span></td>
+            <td>
+              <button class="btn btn-edit">Sửa</button>
+              <button class="btn btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Ferrari</td>
+            <td><span class="badge bg-success">Hoạt động</span></td>
+            <td>
+              <button class="btn btn-edit">Sửa</button>
+              <button class="btn btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Range Rover</td>
+            <td><span class="badge bg-danger">Ngưng hoạt động</span></td>
+            <td>
+              <button class="btn btn-edit">Sửa</button>
+              <button class="btn btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Lamborghini</td>
+            <td><span class="badge bg-success">Hoạt động</span></td>
+            <td>
+              <button class="btn btn-edit">Sửa</button>
+              <button class="btn btn-delete">Xóa</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal fade" id="addModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Thêm hãng xe</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="addCatName" class="form-label">Tên hãng</label>
+              <input
+                type="text"
+                id="addCatName"
+                class="form-control"
+                placeholder="Nhập tên hãng..."
+              />
+            </div>
+            <div class="mb-3">
+              <label for="addCatStatus" class="form-label">Trạng thái</label>
+              <select id="addCatStatus" class="form-select">
+                <option value="Hoạt động">Hoạt động</option>
+                <option value="Ngưng hoạt động">Ngưng hoạt động</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Hủy
+            </button>
+            <button type="button" class="btn btn-success" id="btnAddSave">
+              Lưu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="editModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Chỉnh sửa hãng xe</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="editCatName" class="form-label">Tên hãng</label>
+              <input
+                type="text"
+                id="editCatName"
+                class="form-control"
+                placeholder="Nhập tên hãng..."
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editCatStatus" class="form-label">Trạng thái</label>
+              <select id="editCatStatus" class="form-select">
+                <option value="Hoạt động">Hoạt động</option>
+                <option value="Ngưng hoạt động">Ngưng hoạt động</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Hủy
+            </button>
+            <button type="button" class="btn btn-success" id="btnEditSave">
+              Lưu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const addModal = new bootstrap.Modal(document.getElementById("addModal"));
+      const editModal = new bootstrap.Modal(
+        document.getElementById("editModal")
+      );
+      const addSaveBtn = document.getElementById("btnAddSave");
+      const editSaveBtn = document.getElementById("btnEditSave");
+      document
+        .getElementById("btnAddNew")
+        .addEventListener("click", function () {
+          addModal.show();
+        });
+      addSaveBtn.addEventListener("click", function () {
+        alert("Thêm hãng xe thành công!");
+        addModal.hide();
+      });
+      document.querySelectorAll(".btn-edit").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const row = this.closest("tr");
+          const name = row.children[1].innerText;
+          const statusText = row.children[2].innerText;
+          document.getElementById("editCatName").value = name;
+          document.getElementById("editCatStatus").value = statusText.includes(
+            "Hoạt động"
+          )
+            ? "Hoạt động"
+            : "Ngưng hoạt động";
+          editModal.show();
+        });
+      });
+      editSaveBtn.addEventListener("click", function () {
+        const name = document.getElementById("editCatName").value;
+        const status = document.getElementById("editCatStatus").value;
+        const rows = document.querySelectorAll("#catBody tr");
+        rows.forEach((row) => {
+          if (row.children[1].innerText === name) {
+            row.children[2].innerHTML =
+              status === "Hoạt động"
+                ? '<span class="badge bg-success">Hoạt động</span>'
+                : '<span class="badge bg-danger">Ngưng hoạt động</span>';
+          }
+        });
+        alert("Chỉnh sửa hãng xe thành công!");
+        editModal.hide();
+      });
+      document.querySelectorAll(".btn-delete").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const row = this.closest("tr");
+          row.children[2].innerHTML =
+            '<span class="badge bg-danger">Đã xóa</span>';
+          this.style.background = "#6c757d";
+          this.style.cursor = "not-allowed";
+          this.disabled = true;
+          alert("Đã xóa hãng xe thành công!");
+        });
+      });
+    </script>
+  </body>
+</html>

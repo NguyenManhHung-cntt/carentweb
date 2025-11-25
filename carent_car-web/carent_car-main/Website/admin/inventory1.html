@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kết quả tra cứu tồn kho</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f5f6fa;
+        margin: 0;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #0e1117 0%, #1a1d24 100%);
+        color: #d3d6dc;
+        padding-top: 30px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+      .sidebar h4 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 800;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: transparent;
+        background: linear-gradient(145deg, #c0c0c0, #ffffff, #b30021);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+        cursor: default;
+        transition: 0.4s;
+      }
+      .sidebar h4:hover {
+        text-shadow: 0 0 6px rgba(255, 200, 200, 0.4),
+          0 0 12px rgba(255, 255, 255, 0.3), 0 0 24px rgba(255, 180, 200, 0.25);
+        transform: scale(1.03);
+        filter: brightness(1.15);
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #aab0b9;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 10px;
+        margin: 4px 10px;
+        transition: 0.3s;
+        font-weight: 400;
+        font-size: 0.93rem;
+        letter-spacing: 0.3px;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #2b3142;
+        color: #fff;
+        transform: translateX(4px);
+        font-weight: 500;
+      }
+      .content {
+        margin-left: 240px;
+        padding: 20px;
+      }
+      h1 {
+        margin-bottom: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14px;
+        background: white;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 8px;
+        border: 1px solid #e6eef8;
+        text-align: center;
+        vertical-align: middle;
+      }
+      th {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      td img {
+        width: 64px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .warning {
+        color: #b91c1c;
+        font-weight: 600;
+      }
+      .detail {
+        text-align: left;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html" class="active"
+        ><i class="fas fa-warehouse"></i> Tồn kho</a
+      >
+    </div>
+
+    <div class="content">
+      <h1>Kết quả tra cứu tồn kho</h1>
+      <div class="mb-3">
+        <a href="inventory.html" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Quay trở lại Tồn kho
+        </a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle text-center">
+          <thead class="table-light">
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên xe</th>
+              <th>Hãng</th>
+              <th>Loại</th>
+              <th>Nhập</th>
+              <th>Xuất</th>
+              <th>Tồn kho</th>
+              <th>Trạng thái</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img src="images/car-1.jpg" alt="Porsche 911" /></td>
+              <td>Porsche 911</td>
+              <td>Porsche</td>
+              <td>Coupe</td>
+              <td>10</td>
+              <td>7</td>
+              <td>3</td>
+              <td><span class="warning">⚠ Sắp hết hàng</span></td>
+              <td class="detail">
+                <strong>Nhập kho:</strong><br />
+                01/11/2025 - SL: 5<br />
+                05/11/2025 - SL: 5<br />
+                <strong>Xuất kho:</strong><br />
+                07/11/2025 - SL: 3<br />
+                10/11/2025 - SL: 4
+              </td>
+            </tr>
+            <tr>
+              <td><img src="images/car-2.jpg" alt="Audi Q8" /></td>
+              <td>Audi Q8</td>
+              <td>Audi</td>
+              <td>SUV</td>
+              <td>15</td>
+              <td>5</td>
+              <td>10</td>
+              <td>Đủ hàng</td>
+              <td class="detail">
+                <strong>Nhập kho:</strong><br />
+                02/11/2025 - SL: 10<br />
+                08/11/2025 - SL: 5<br />
+                <strong>Xuất kho:</strong><br />
+                09/11/2025 - SL: 5
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <img src="images/car-5.webp" alt="Lamborghini Aventador" />
+              </td>
+              <td>Lamborghini Aventador</td>
+              <td>Lamborghini</td>
+              <td>Supercar</td>
+              <td>6</td>
+              <td>6</td>
+              <td>0</td>
+              <td><span class="warning">⚠ Sắp hết hàng</span></td>
+              <td class="detail">
+                <strong>Nhập kho:</strong><br />
+                03/11/2025 - SL: 6<br />
+                <strong>Xuất kho:</strong><br />
+                05/11/2025 - SL: 6
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

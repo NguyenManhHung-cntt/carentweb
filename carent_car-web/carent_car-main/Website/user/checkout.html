@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent - Thanh toán</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        background: #f6f7fb;
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* layout */
+      .checkout-wrapper {
+        width: 1100px;
+        margin: 40px auto;
+        display: flex;
+        gap: 40px;
+      }
+
+      /* left */
+      .checkout-left {
+        background: #fff;
+        width: 50%;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .checkout-left h2 {
+        font-size: 22px;
+        margin-bottom: 18px;
+        color: #222;
+      }
+
+      .checkout-left label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #222;
+      }
+
+      .checkout-left input,
+      .checkout-left textarea,
+      .checkout-left select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .checkout-actions button {
+        width: 100%;
+        margin-top: 18px;
+        padding: 12px;
+        background: #111;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .checkout-actions button:hover {
+        background: #222;
+      }
+
+      /* right */
+      /* chỉnh bảng order cho gọn – cân đối hơn */
+      .checkout-right {
+        background: #fff;
+        width: 50%;
+        padding: 26px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .checkout-right h2 {
+        margin: 0;
+        margin-bottom: 24px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 600;
+        color: #222;
+      }
+
+      .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed; /* ép cột đều */
+      }
+
+      .order-table th {
+        padding: 14px 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #444;
+        border-bottom: 2px solid #f0f0f0;
+        text-align: center;
+      }
+
+      .order-table td {
+        padding: 14px 8px;
+        border-bottom: 1px solid #f2f2f2;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .order-table td:nth-child(2) {
+        /* tên xe – canh trái */
+        text-align: left;
+        font-weight: 500;
+      }
+
+      .order-table td:nth-child(3),
+      .order-table td:nth-child(5) {
+        /* giá tiền / tổng tiền – canh phải */
+        text-align: right;
+      }
+
+      .order-table img {
+        width: 55px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .order-total {
+        margin-top: 22px;
+        font-size: 18px;
+        text-align: right;
+        padding-right: 4px;
+      }
+
+      .order-total strong {
+        color: #151616;
+      }
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        min-width: 160px;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #000;
+        white-space: nowrap;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #f2f2f2;
+      }
+      .dropdown-content {
+        top: 100%;
+        left: 0;
+      }
+      .dropdown-content {
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="logo" onclick="location.href='login_index.html'">
+          <h1>CARENT</h1>
+        </div>
+        <nav class="nav">
+          <a href="login_index.html">Trang chủ</a>
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-car"></i> Danh mục xe
+            </button>
+            <div class="dropdown-content">
+              <a href="product_sedan.html">Sedan</a>
+              <a href="product_suv.html">SUV</a>
+              <a href="product_sport.html">Thể thao</a>
+              <a href="product_electric.html">Xe điện</a>
+              <a href="product_luxury.html">Xe sang</a>
+            </div>
+          </div>
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm xe..." />
+            <a class="btn" href="search.html">Tìm kiếm</a>
+          </div>
+        </nav>
+
+        <div class="header-right">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-user"></i> Xin chào, Cao Thái Phương Thanh
+            </button>
+            <div class="dropdown-content">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i> Thông tin đăng nhập
+              </a>
+              <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử mua hàng
+              </a>
+              <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+              </a>
+            </div>
+          </div>
+
+          <button class="cart-btn" onclick="location.href='cart.html'">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="checkout-wrapper">
+      <!-- FORM TRÁI -->
+      <div class="checkout-left">
+        <h2>Thanh toán</h2>
+
+        <label for="order-id">Mã đơn:</label>
+        <input type="text" id="order-id" value="A001" readonly />
+
+        <label for="order-date">Ngày đặt:</label>
+        <input type="text" id="order-date" value="01/01/2025" readonly />
+
+        <label for="fullname">Họ và tên:</label>
+        <input type="text" id="fullname" value="Cao Thái Phương Thanh" />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" value="thanhcao@gmail.com" />
+
+        <label for="address">Địa chỉ:</label>
+        <textarea id="address" rows="3">
+273 An Dương Vương, Phường Chợ Quán, TP. Hồ Chí Minh</textarea
+        >
+
+        <label for="phone">Số điện thoại:</label>
+        <input type="text" id="phone" value="0909 022 966" />
+
+        <label for="payment">Phương thức thanh toán:</label>
+        <select id="payment">
+          <option value="cod">Thanh toán khi nhận hàng</option>
+          <option value="credit">Thẻ tín dụng</option>
+          <option value="debit">Thẻ ghi nợ</option>
+          <option value="momo">Ví Momo</option>
+        </select>
+
+        <div class="checkout-actions">
+          <button id="checkoutBtn">Thanh toán</button>
+        </div>
+      </div>
+
+      <!-- BẢNG PHẢI -->
+      <div class="checkout-right">
+        <h2 style="color: #222">Chi tiết đơn hàng</h2>
+
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên xe</th>
+              <th>Giá tiền</th>
+              <th>Số lượng</th>
+              <th>Tổng tiền</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-price="4500000000">
+              <td><img src="images/car-2.jpg" alt="Audi Q8" /></td>
+              <td>Audi Q8</td>
+              <td>4.500.000.000 VNĐ</td>
+              <td>1</td>
+              <td>4.500.000.000 VNĐ</td>
+            </tr>
+            <tr data-price="11500000000">
+              <td><img src="images/car-1.jpg" alt="Porsche 911" /></td>
+              <td>Porsche 911</td>
+              <td>11.500.000.000 VNĐ</td>
+              <td>1</td>
+              <td>11.500.000.000 VNĐ</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="order-total">
+          Tổng cộng: <strong>16.000.000.000 VNĐ</strong>
+        </div>
+      </div>
+    </div>
+    <script>
+      const carMenuBtn = document.querySelector("nav .dropdown .dropbtn");
+      carMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.location.href = "product.html";
+      });
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      checkoutBtn.addEventListener("click", function () {
+        alert("Đã mua xe thành công!");
+        window.location.href = "order-detail.html";
+      });
+    </script>
+  </body>
+</html>

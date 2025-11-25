@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký - Carent</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header></header>
+
+    <main class="container">
+      <form id="register-form">
+        <h2>Đăng ký</h2>
+        <label for="username">Tên đăng nhập</label>
+        <input type="text" id="username" required />
+        <label for="password">Mật khẩu</label>
+        <input type="password" id="password" required />
+        <label for="fullname">Họ và tên</label>
+        <input type="text" id="fullname" />
+        <button type="submit">Đăng ký</button>
+        <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </form>
+    </main>
+
+    <footer></footer>
+
+    <script src="js/shared.js"></script>
+    <script src="js/include.js"></script>
+    <script>
+      const form = document.getElementById("register-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const fullname = document.getElementById("fullname").value;
+        registerUser(username, password, fullname);
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

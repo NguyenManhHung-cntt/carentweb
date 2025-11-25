@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin - Sửa Phiếu Nhập</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+
+    <style>
+      #importForm {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        max-width: 900px;
+        margin: 20px auto;
+        font-family: "Poppins", sans-serif;
+      }
+
+      #importForm div {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+      }
+
+      #importForm label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #333;
+      }
+
+      #importForm input,
+      #importForm textarea,
+      #importForm select {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      #importForm input:focus,
+      #importForm textarea:focus,
+      #importForm select:focus {
+        border-color: #4a90e2;
+        box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+      }
+
+      #vehicleTable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      #vehicleTable th,
+      #vehicleTable td {
+        border: 1px solid #e0e0e0;
+        padding: 10px 12px;
+        text-align: center;
+      }
+
+      #vehicleTable th {
+        background-color: #f5f5f5;
+        font-weight: 600;
+        color: #555;
+      }
+
+      #vehicleTable td input,
+      #vehicleTable td select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .btn {
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .btn-add {
+        background-color: #4caf50;
+        color: #fff;
+        margin-bottom: 15px;
+      }
+
+      .btn-add:hover {
+        background-color: #43a047;
+      }
+
+      .btn-delete {
+        background-color: #f44336;
+        color: #fff;
+      }
+
+      .btn-delete:hover {
+        background-color: #d32f2f;
+      }
+
+      .btn-save {
+        background-color: #2196f3;
+        color: #fff;
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      .btn-save:hover {
+        background-color: #1976d2;
+      }
+
+      .total {
+        font-weight: 600;
+        font-size: 16px;
+        text-align: right;
+        margin-top: 10px;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html" class="active"
+        ><i class="fas fa-truck-loading"></i> Nhập hàng</a
+      >
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+
+    <div class="content">
+      <div class="topbar">
+        <h2>Sửa Phiếu Nhập</h2>
+      </div>
+
+      <form id="importForm">
+        <div>
+          <label>Mã phiếu:</label>
+          <input type="text" id="importCode" value="PN001" required />
+        </div>
+
+        <div>
+          <label>Người nhập:</label>
+          <input type="text" id="importer" value="Nguyễn Đỗ Đạt" required />
+        </div>
+
+        <div>
+          <label>Nhà cung cấp:</label>
+          <input type="text" id="supplier" value="CarDay" required />
+        </div>
+
+        <div>
+          <label>Ngày nhập:</label>
+          <input type="date" id="importDate" value="2020-10-16" required />
+        </div>
+
+        <div>
+          <label>Chi tiết:</label>
+          <textarea id="details" rows="3">Xe mới, xe tốt, chất lượng</textarea>
+        </div>
+
+        <table id="vehicleTable">
+          <thead>
+            <tr>
+              <th>Tên Xe</th>
+              <th>Số lượng</th>
+              <th>Giá bán</th>
+              <th>Thành tiền</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <button type="button" class="btn btn-add" onclick="addRow()">
+          + Thêm xe
+        </button>
+
+        <div class="total">Tổng tiền: <span id="totalAmount">0 VNĐ</span></div>
+
+        <button type="submit" class="btn btn-save">Lưu thay đổi</button>
+      </form>
+    </div>
+
+    <script>
+      const vehiclePrices = {
+        "Porsche 911": 11500000000,
+        "Audi Q8": 4500000000,
+        "Audi RS Etron": 7800000000,
+        "Audi Sportback": 6200000000,
+        "Lamborghini Sian Roadster": 23300000000,
+        "Lamborghini Urus SE": 18600000000,
+        "Porsche Macan 4S": 3200000000,
+        "McLaren 720S": 7400000000,
+        "Ferrari 296 Speciale": 26340000000,
+        "McLaren M6 GT": 17400000000,
+        "McLaren Solus GT": 11800000000,
+      };
+
+      function formatVND(value) {
+        return value.toLocaleString("vi-VN", {
+          style: "currency",
+          currency: "VND",
+        });
+      }
+
+      function addRow(name = "", qty = 1) {
+        const tbody = document.querySelector("#vehicleTable tbody");
+        const row = document.createElement("tr");
+
+        const price = vehiclePrices[name] || 0;
+        const amount = qty * price;
+
+        row.innerHTML = `
+    <td>
+      <select onchange="updatePrice(this)">
+        <option value="">-- Chọn xe --</option>
+        ${Object.keys(vehiclePrices)
+          .map(
+            (v) =>
+              `<option value="${v}" ${
+                v === name ? "selected" : ""
+              }>${v}</option>`
+          )
+          .join("")}
+      </select>
+    </td>
+    <td><input type="number" min="1" value="${qty}" oninput="updateTotal(this)"></td>
+    <td class="price">${formatVND(price)}</td>
+    <td class="amount">${formatVND(amount)}</td>
+    <td><button type="button" class="btn btn-delete" onclick="removeRow(this)">Xóa</button></td>
+  `;
+
+        tbody.appendChild(row);
+        updateTotalAmount();
+      }
+
+      function updatePrice(select) {
+        const row = select.closest("tr");
+        const quantity = parseInt(row.querySelector("input").value);
+        const price = vehiclePrices[select.value] || 0;
+
+        row.querySelector(".price").textContent = formatVND(price);
+        row.querySelector(".amount").textContent = formatVND(price * quantity);
+
+        updateTotalAmount();
+      }
+
+      function updateTotal(input) {
+        const row = input.closest("tr");
+        const select = row.querySelector("select");
+        const price = vehiclePrices[select.value] || 0;
+
+        row.querySelector(".amount").textContent = formatVND(
+          price * parseInt(input.value)
+        );
+
+        updateTotalAmount();
+      }
+
+      function removeRow(btn) {
+        btn.closest("tr").remove();
+        updateTotalAmount();
+      }
+
+      function updateTotalAmount() {
+        const rows = document.querySelectorAll("#vehicleTable tbody tr");
+        let total = 0;
+
+        rows.forEach((row) => {
+          const amountText = row
+            .querySelector(".amount")
+            .textContent.replace(/[^0-9]/g, "");
+          total += parseInt(amountText || 0);
+        });
+
+        document.getElementById("totalAmount").textContent = formatVND(total);
+      }
+
+      window.onload = () => {
+        addRow("Porsche 911", 5);
+        addRow("Audi Q8", 5);
+        addRow("Audi RS Etron", 5);
+        addRow("Audi Sportback", 5);
+        addRow("Lamborghini Sian Roadster", 1);
+        addRow("Lamborghini Urus SE", 2);
+      };
+
+      document
+        .getElementById("importForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Phiếu nhập đã được cập nhật!");
+          window.location.href = "imports.html";
+        });
+    </script>
+  </body>
+</html>

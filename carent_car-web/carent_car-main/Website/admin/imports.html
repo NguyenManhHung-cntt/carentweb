@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin - Quản lý đơn hàng</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+      .content {
+        margin-left: 260px;
+        padding: 30px 40px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+      .topbar h2 {
+        margin: 0;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .topbar button {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #6366f1;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .topbar button:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+      }
+
+      .search-bar {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 15px;
+        max-width: 400px; /* gọn hơn */
+      }
+      .search-bar input {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 0.95rem;
+      }
+      .search-bar button {
+        padding: 8px 15px;
+        border-radius: 6px;
+        border: none;
+        background: #10b981;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .search-bar button:hover {
+        background: #059669;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+      table th,
+      table td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      table th {
+        background: #f9fafb;
+        font-weight: 600;
+      }
+      .status-badge {
+        padding: 3px 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem; /* nhỏ hơn */
+        color: #fff;
+      }
+      .status-complete {
+        background-color: #10b981;
+      } /* xanh lá */
+      .status-pending {
+        background-color: #f59e0b;
+      } /* vàng */
+
+      .btn {
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        margin: 2px;
+      }
+      .btn-delete {
+        background: #ef4444;
+        color: #fff;
+      }
+      .btn-delete:hover {
+        background: #b91c1c;
+      }
+      .btn-edit {
+        background: #3b82f6;
+        color: #fff;
+      }
+      .btn-edit:hover {
+        background: #1d4ed8;
+      }
+      .btn-detail {
+        background: #6366f1;
+        color: #fff;
+      }
+      .btn-detail:hover {
+        background: #4f46e5;
+      }
+
+      tfoot td {
+        font-weight: 700;
+        text-align: right;
+        padding-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html" class="active"
+        ><i class="fas fa-truck-loading"></i> Nhập hàng</a
+      >
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+
+    <div class="content">
+      <div class="topbar">
+        <h2>Quản lý Phiếu nhập</h2>
+        <button onclick="window.location.href='add-import.html'">
+          + Thêm phiếu nhập
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm..." id="searchInput" />
+        <button onclick="searchOrder()">
+          <i class="fas fa-magnifying-glass"></i>
+        </button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mã phiếu</th>
+            <th>Ngày nhập</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+            <th>Chi tiết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PN001</td>
+            <td>19/06/2025</td>
+            <td>78.900.000.000 VNĐ</td>
+            <td><span class="status-badge status-complete">Hoàn tất</span></td>
+            <td>
+              <button class="btn btn-delete">Xóa</button>
+              <button class="btn btn-edit" onclick="editImport(this)">
+                Sửa
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-detail" onclick="viewDetail('PN001')">
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>PN002</td>
+            <td>30/06/2025</td>
+            <td>81.160.000.000 VNĐ</td>
+            <td><span class="status-badge status-complete">Hoàn tất</span></td>
+            <td>
+              <button class="btn btn-delete">Xóa</button>
+              <button class="btn btn-edit" onclick="editImport(this)">
+                Sửa
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-detail" onclick="viewDetail('PN002')">
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>PN003</td>
+            <td>15/07/2025</td>
+            <td>124.500.000.000 VNĐ</td>
+            <td>
+              <span class="status-badge status-pending">Chưa hoàn tất</span>
+            </td>
+            <td>
+              <button class="btn btn-delete">Xóa</button>
+              <button class="btn btn-edit" onclick="editImport(this)">
+                Sửa
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-detail" onclick="viewDetail('PN003')">
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>PN004</td>
+            <td>02/08/2025</td>
+            <td>115.880.000.000 VNĐ</td>
+            <td><span class="status-badge status-complete">Hoàn tất</span></td>
+            <td>
+              <button class="btn btn-delete">Xóa</button>
+              <button class="btn btn-edit" onclick="editImport(this)">
+                Sửa
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-detail" onclick="viewDetail('PN004')">
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>PN005</td>
+            <td>30/08/2025</td>
+            <td>101.060.000.000 VNĐ</td>
+            <td>
+              <span class="status-badge status-pending">Chưa hoàn tất</span>
+            </td>
+            <td>
+              <button class="btn btn-delete">Xóa</button>
+              <button class="btn btn-edit" onclick="editImport(this)">
+                Sửa
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-detail" onclick="viewDetail('PN005')">
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Tổng cộng:</td>
+            <td>501.500.000.000 VNĐ</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <script>
+      function searchOrder() {
+        const keyword = document.getElementById("searchInput").value;
+        window.location.href =
+          "import1.html?keyword=" + encodeURIComponent(keyword);
+      }
+
+      function editImport(btn) {
+        const row = btn.closest("tr");
+        const status = row.querySelector(".status-badge").textContent;
+        if (status === "Hoàn tất") {
+          alert("Phiếu nhập đã hoàn thành, không thể sửa!");
+        } else {
+          window.location.href = "edit-import.html";
+        }
+      }
+
+      function viewDetail(id) {
+        window.location.href = "view-import.html?id=" + id;
+      }
+    </script>
+    <script>
+      const statuses = document.querySelectorAll(".status-badge");
+
+      statuses.forEach((badge) => {
+        badge.style.cursor = "pointer";
+        badge.addEventListener("click", () => {
+          if (badge.classList.contains("status-complete")) {
+            badge.textContent = "Chưa hoàn tất";
+            badge.classList.remove("status-complete");
+            badge.classList.add("status-pending");
+          } else if (badge.classList.contains("status-pending")) {
+            badge.textContent = "Hoàn tất";
+            badge.classList.remove("status-pending");
+            badge.classList.add("status-complete");
+          }
+        });
+      });
+    </script>
+    <script>
+      function cleanNumber(text) {
+        return parseInt(text.replace(/[^0-9]/g, "")) || 0;
+      }
+
+      function updateTotalFooter() {
+        let total = 0;
+
+        document.querySelectorAll("tbody tr").forEach((row) => {
+          const amountCell = row.children[2];
+          if (amountCell) total += cleanNumber(amountCell.textContent);
+        });
+
+        document.querySelector("tfoot td:last-child").textContent =
+          total.toLocaleString("vi-VN") + " VNĐ";
+      }
+
+      function deleteImport(button) {
+        if (confirm("Bạn có chắc chắn muốn xóa phiếu nhập này không?")) {
+          const row = button.closest("tr");
+          row.remove();
+
+          updateTotalFooter();
+
+          alert("Đã xóa phiếu nhập!");
+        }
+      }
+      document.querySelectorAll(".btn-delete").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          deleteImport(this);
+        });
+      });
+    </script>
+  </body>
+</html>

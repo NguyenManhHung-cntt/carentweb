@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Porsche 911 Turbo S - Edit Info</title>
+      <link rel="stylesheet" href="css/admin.css" />
+      <link rel ="stylesheet" href="css/product-edit.css"/>
+      
+</head>
+<body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html" class="active"
+        ><i class="fas fa-boxes-stacked"></i> Sản phẩm</a
+      >
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+
+<div class="edit-container">
+  <h1>Chỉnh sửa sản phẩm: Porsche 911 Turbo S</h1>
+  <div class="form-group">
+    <label for="name">Tên xe:</label>
+    <input type="text" id="name" value="Porsche 911 Turbo S">
+  </div>
+
+  <div class="form-group">
+  <label for="price">Giá (VNĐ):</label>
+  <input type="text" id="price" value="11.500.000.000" oninput="formatPrice(this)">
+</div>
+<script>
+function formatPrice(input) {
+  let value = input.value.replace(/\D/g, '');
+  input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function getRawPrice() {
+  const priceInput = document.getElementById("price");
+  return priceInput.value.replace(/\./g, ''); 
+}
+function updateProduct() {
+  const msg = document.getElementById("successMsg");
+  const rawPrice = getRawPrice();
+  console.log("Giá gửi server:", rawPrice); 
+  msg.style.display = "block";
+  setTimeout(() => (msg.style.display = "none"), 3000);
+}
+</script>
+
+
+  <div class="form-group">
+    <label for="type">Loại xe:</label>
+    <select id="type">
+      <option value="Couple" selected>Couple</option>
+      <option value="SUV">SUV</option>
+      <option value="Sedan">Sedan</option>
+      <option value="Supercar">Supercar</option>
+      <option value="Classic">Classic</option>
+      <option value="Track">Track</option>
+    </select>
+  </div>
+
+  <!-- Thông số -->
+  <div class="form-group">
+    <label for="specs">Thông số:</label>
+    <textarea id="specs">
+Số chỗ: 4 chỗ
+Năm sản xuất: 2023
+Năng lượng: Xăng
+Công suất: 443 HP
+Tốc độ tối đa: 293 km/h
+0-100 km/h: 3.6 giây
+Hộp số: Tự động 8 cấp
+Truyền động: Cầu sau (RWD)
+Xuất xứ: Đức
+    </textarea>
+  </div>
+
+  <!-- Mô tả -->
+  <div class="form-group">
+    <label for="desc">Mô tả:</label>
+    <textarea id="desc">
+Porsche 911 Turbo S là siêu xe thể thao sang trọng, hiệu suất vận hành vượt trội và thiết kế lôi cuốn đậm chất khí động học. Mang đến trải nghiệm lái đầy cảm xúc và đẳng cấp thượng lưu dành cho giới đam mê tốc độ.
+    </textarea>
+  </div>
+
+  <!-- Gallery ảnh nhỏ -->
+  <div class="form-group">
+<label>Ảnh sản phẩm:</label>
+<div class="gallery" id="gallery">
+<div class="gallery-item"><img src="images/car-1.jpg" /><button onclick="removeImage(this)">X</button></div>
+<div class="gallery-item"><img src="images/nt911-4.jpg" /><button onclick="removeImage(this)">X</button></div>
+<div class="gallery-item"><img src="images/nt911-2.jpg" /><button onclick="removeImage(this)">X</button></div>
+<div class="gallery-item"><img src="images/911-1.jpg" /><button onclick="removeImage(this)">X</button></div>
+</div>
+<div class="add-image">
+<input type="file" id="newImage" accept="image/*" />
+<button onclick="addImage()">Thêm ảnh</button>
+</div>
+</div>
+
+
+<button class="update-btn" onclick="updateProduct()">Cập nhật</button>
+<button class="back-btn" onclick="window.location.href='products.html'">← Quay lại</button>
+<div class="success-message" id="successMsg">Cập nhật thành công!</div>
+</div>
+
+
+<script>
+function updateProduct() {
+const msg = document.getElementById("successMsg");
+msg.style.display = "block";
+setTimeout(() => (msg.style.display = "none"), 3000);
+}
+
+
+function removeImage(btn) {
+btn.parentElement.remove();
+}
+
+
+function addImage() {
+const fileInput = document.getElementById("newImage");
+if (fileInput.files && fileInput.files[0]) {
+const reader = new FileReader();
+reader.onload = (e) => {
+const gallery = document.getElementById("gallery");
+const div = document.createElement("div");
+div.className = "gallery-item";
+div.innerHTML = `<img src="${e.target.result}"><button onclick="removeImage(this)">X</button>`;
+gallery.appendChild(div);
+};
+reader.readAsDataURL(fileInput.files[0]);
+fileInput.value = "";
+}
+}
+</script>
+</body>
+</html>

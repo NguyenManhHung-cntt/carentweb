@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent - Giỏ hàng</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .cart-container {
+        width: 90%;
+        max-width: 1250px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        font-family: "Segoe UI", sans-serif;
+        animation: fadeIn 0.6s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .cart-container h2 {
+        font-size: 32px;
+        font-weight: 800;
+        text-align: center;
+        color: #444242;
+      }
+      .cart-container h2 i {
+        margin-right: 10px;
+        background: #00966b;
+        color: #fff;
+        font-size: 18px;
+        padding: 10px;
+        border-radius: 50%;
+      }
+      .cart-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 14px;
+        margin-top: 25px;
+        text-align: center;
+      }
+
+      .cart-table thead th {
+        font-size: 15px;
+        background: #ffffff;
+        color: #222;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e3e3e3;
+        text-align: center;
+      }
+
+      .cart-table tbody tr {
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition: 0.25s;
+      }
+
+      .cart-table tbody tr:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .cart-table td {
+        padding: 18px;
+        font-size: 15px;
+        vertical-align: middle;
+      }
+
+      .cart-table td img {
+        width: 120px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .cart-table td img:hover {
+        transform: scale(1.07);
+      }
+      .quantity-control {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .quantity-control button {
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, #00af83, #007d5c);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.25s;
+      }
+
+      .quantity {
+        background: #f2f9f7;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      .remove-btn {
+        background: #ff4747;
+        color: #fff;
+        padding: 8px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .remove-btn:hover {
+        background: #cc0000;
+        transform: scale(1.07);
+      }
+      .cart-footer {
+        margin-top: 30px;
+        background: #ffffff;
+        padding: 20px 24px;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #2c2c2c;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1);
+      }
+      #btnCheckout {
+        background: linear-gradient(135deg, #00af83, #007d5c);
+        color: #fff;
+        padding: 14px 32px;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: 0.35s;
+      }
+      #btnCheckout:hover {
+        transform: translateY(-4px);
+        background: linear-gradient(135deg, #00d99a, #006b51);
+      }
+      .cart-count {
+        background: #ff3131 !important;
+        font-weight: bold;
+        border: 2px solid #fff;
+      }
+      @media (max-width: 768px) {
+        .cart-footer {
+          flex-direction: column;
+          gap: 18px;
+          text-align: center;
+        }
+
+        .cart-table td img {
+          width: 80px;
+        }
+      }
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        min-width: 160px;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #000;
+        white-space: nowrap;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #f2f2f2;
+      }
+      .dropdown-content {
+        top: 100%;
+        left: 0;
+      }
+      .dropdown-content {
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="logo" onclick="location.href='login_index.html'">
+          <h1>CARENT</h1>
+        </div>
+        <nav class="nav">
+          <a href="login_index.html">Trang chủ</a>
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-car"></i> Danh mục xe
+            </button>
+            <div class="dropdown-content">
+              <a href="product_sedan.html">Sedan</a>
+              <a href="product_suv.html">SUV</a>
+              <a href="product_sport.html">Thể thao</a>
+              <a href="product_electric.html">Xe điện</a>
+              <a href="product_luxury.html">Xe sang</a>
+            </div>
+          </div>
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm xe..." />
+            <a class="btn" href="search.html">Tìm kiếm</a>
+          </div>
+        </nav>
+
+        <div class="header-right">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-user"></i> Xin chào, Cao Thái Phương Thanh
+            </button>
+            <div class="dropdown-content">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i> Thông tin đăng nhập
+              </a>
+              <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử mua hàng
+              </a>
+              <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+              </a>
+            </div>
+          </div>
+
+          <button class="cart-btn" onclick="location.href='cart.html'">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="cart-container">
+      <h2>GIỎ HÀNG CỦA BẠN</h2>
+      <table class="cart-table" id="cartTable">
+        <thead>
+          <tr>
+            <th>Hình ảnh</th>
+            <th>Tên xe</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+            <th>Xóa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-price="4500000000">
+            <td><img src="images/car-2.jpg" alt="Audi Q8" /></td>
+            <td>Audi Q8</td>
+            <td>4.500.000.000 VNĐ</td>
+            <td>
+              <div class="quantity-control">
+                <button class="minus">-</button>
+                <span class="quantity">1</span>
+                <button class="plus">+</button>
+              </div>
+            </td>
+            <td class="total">4.500.000.000 VNĐ</td>
+            <td><i class="fa-solid fa-trash remove-btn"></i></td>
+          </tr>
+          <tr data-price="11500000000">
+            <td><img src="images/car-1.jpg" alt="Porsche 911" /></td>
+            <td>Porsche 911</td>
+            <td>11.500.000.000 VNĐ</td>
+            <td>
+              <div class="quantity-control">
+                <button class="minus">-</button>
+                <span class="quantity">1</span>
+                <button class="plus">+</button>
+              </div>
+            </td>
+            <td class="total">11.500.000.000 VNĐ</td>
+            <td><i class="fa-solid fa-trash remove-btn"></i></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cart-footer">
+        <span>Tổng cộng: <span id="cartTotal">0 VNĐ</span></span>
+        <a href="checkout.html" button id="btnCheckout">Thanh toán</a>
+      </div>
+    </div>
+    <script>
+      const rows = document.querySelectorAll("#cartTable tbody tr");
+      const cartTotal = document.getElementById("cartTotal");
+
+      function formatCurrency(num) {
+        return num.toLocaleString("vi-VN") + " VNĐ";
+      }
+
+      function updateCartTotal() {
+        let total = 0;
+        rows.forEach((row) => {
+          const price = parseInt(row.getAttribute("data-price"));
+          total += price;
+        });
+        cartTotal.textContent = formatCurrency(total);
+      }
+      const carMenuBtn = document.querySelector("nav .dropdown .dropbtn");
+      carMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.location.href = "product.html";
+      });
+      rows.forEach((row) => {
+        const minusBtn = row.querySelector(".minus");
+        const plusBtn = row.querySelector(".plus");
+        const qtyEl = row.querySelector(".quantity");
+        const totalEl = row.querySelector(".total");
+        const price = parseInt(row.getAttribute("data-price"));
+        plusBtn.addEventListener("click", () => {
+          let qty = parseInt(qtyEl.textContent);
+          qty++;
+          qtyEl.textContent = qty;
+        });
+        minusBtn.addEventListener("click", () => {
+          let qty = parseInt(qtyEl.textContent);
+          if (qty > 1) {
+            qty--;
+            qtyEl.textContent = qty;
+          }
+        });
+        const removeBtn = row.querySelector(".remove-btn");
+        removeBtn.addEventListener("click", () => {
+          row.remove();
+          updateCartTotal();
+        });
+      });
+      updateCartTotal();
+    </script>
+  </body>
+</html>

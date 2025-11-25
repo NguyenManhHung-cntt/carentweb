@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent - Danh sách xe</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .pagination {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-top: 40px !important;
+        margin-bottom: 60px !important;
+        grid-column: 1 / -1 !important;
+      }
+      .pagination a {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 10px 18px !important;
+        border-radius: 12px !important;
+        border: 2px solid #ddd !important;
+        font-weight: 600 !important;
+        color: #800020 !important;
+        background: #fff !important;
+        transition: 0.3s ease !important;
+        min-width: 42px !important;
+      }
+      .pagination a.active {
+        background: linear-gradient(135deg, #7a001f, #a0002d) !important;
+        color: #fff !important;
+        border: 2px solid #7a001f !important;
+      }
+      .pagination a:hover:not(.active) {
+        background: #f2f2f2 !important;
+        transform: translateY(-3px) !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+      }
+      .dropdown {
+        position: relative;
+      }
+      
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        min-width: 160px;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 999;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #000;
+        white-space: nowrap;
+      }
+      
+      .dropdown-content a:hover {
+        background-color: #f2f2f2;
+      }
+      .dropdown-content {
+        top: 100%;
+        left: 0;
+      }
+      .dropdown-content {
+        z-index: 1000;
+      }
+          </style>
+              
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="logo" onclick="location.href='login_index.html'">
+          <h1>CARENT</h1>
+        </div>   
+        <nav class="nav">
+          <a href="login_index.html">Trang chủ</a>
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-car"></i> Danh mục xe
+            </button>
+            <div class="dropdown-content">
+              <a href="product_sedan.html">Sedan</a>
+              <a href="product_suv.html">SUV</a>
+              <a href="product_sport.html">Thể thao</a>
+              <a href="product_electric.html">Xe điện</a>
+              <a href="product_luxury.html">Xe sang</a>
+            </div>
+          </div>
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm xe..." />
+            <a class="btn" href="search.html">Tìm kiếm</a>
+          </div>
+        </nav>
+    
+        <div class="header-right">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-user"></i> Xin chào, Cao Thái Phương Thanh
+            </button>
+            <div class="dropdown-content">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i> Thông tin đăng nhập
+              </a>
+              <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử mua hàng
+              </a>
+              <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+              </a>
+            </div>
+          </div>
+    
+          <button class="cart-btn" onclick="location.href='cart.html'">
+            <i class="fa-solid fa-cart-shopping"></i> 
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <main>
+      <section class="featured-cars">
+        <h1
+          class="section-title"
+          style="text-align: center; margin: 30px 0; color: #800020"
+        >
+          Dòng Electric
+        </h1>
+        <div id="product-list" class="product-grid">
+            <div class="item">
+                <div class="car-wrap rounded ftco-animate">
+                  <div
+                    class="img rounded d-flex align-items-end"
+                    style="background-image: url(images/car-5.webp)"
+                  ></div>
+                  <div class="text">
+                    <h2 class="mb-0">
+                      <a href="car-single2.html">Lamborghini Sian Roadster</a>
+                    </h2>
+                    <div class="d-flex mb-3">
+                      <span class="cat">Lamborghini</span>
+                      <p class="price ml-auto">22.300.000.000 <span>VNĐ</span></p>
+                    </div>
+                    <p class="d-flex mb-0 d-block">
+                      <a href="cart.html" class="btn btn-primary py-2 mr-1">Mua Ngay</a>
+                      <a href="#" class="btn btn-secondary py-2 ml-1 addCarBtn">Thêm giỏ hàng</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="car-wrap rounded ftco-animate">
+                  <div
+                    class="img rounded d-flex align-items-end"
+                    style="background-image: url(images/car-10.webp)"
+                  ></div>
+                  <div class="text">
+                    <h2 class="mb-0">
+                      <a href="car-single.html?id=7">McLaren Solus GT</a>
+                    </h2>
+                    <div class="d-flex mb-3">
+                      <span class="cat">McLaren</span>
+                      <p class="price ml-auto">11.800.000.000 <span>VNĐ</span></p>
+                    </div>
+                    <p class="d-flex mb-0 d-block">
+                      <a href="cart.html" class="btn btn-primary py-2 mr-1">Mua Ngay</a>
+                      <a href="#" class="btn btn-secondary py-2 ml-1 addCarBtn">Thêm giỏ hàng</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="car-wrap rounded ftco-animate">
+                  <div
+                    class="img rounded d-flex align-items-end"
+                    style="background-image: url(images/car-2.jpg)"
+                  ></div>
+                  <div class="text">
+                    <h2><a href="car-single.html?id=2">Audi Q8</a></h2>
+                    <div class="d-flex mb-3">
+                      <span class="cat">Audi</span>
+                      <p class="price ml-auto">4.500.000.000 <span>VNĐ</span></p>
+                    </div>
+                    <p class="d-flex mb-0 d-block">
+                      <a href="cart.html" class="btn btn-primary py-2 mr-1">Mua Ngay</a>
+                      <a href="#" class="btn btn-secondary py-2 ml-1 addCarBtn">Thêm giỏ hàng</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+    <div class="pagination">
+      <a href="product_sedan.html" class="page-number ">1</a>
+      <a href="product_suv.html" class="page-number ">2</a>
+      <a href="product_sport.html" class="page-number ">3</a>
+      <a href="product_electric.html" class="page-number ">4</a>
+      <a href="product_luxury.html" class="page-number active">5</a>
+    </div>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2025 Carent - Website bán xe cao cấp. Mọi quyền được bảo lưu.</p>
+      <p>
+        Liên hệ:
+        <a href="mailto:info@carent.vn" style="color: #ffd6d6">info@carent.vn</a>
+      </p>
+    </footer>
+    <script>
+      const carMenuBtn = document.querySelector("nav .dropdown .dropbtn");
+carMenuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  window.location.href = "product.html";
+});
+      const video = document.getElementById("heroVideo");
+      video.addEventListener("dblclick", () => {
+        video.muted = !video.muted;
+      });
+      function buyNow(id) {
+        addToCart(id);
+        window.location.href = "cart.html";
+      }
+  function logout() {
+    window.location.href = 'index.html';
+  }
+    </script> 
+    <script>
+      const addCarBtns = document.querySelectorAll(".addCarBtn");
+    addCarBtns.forEach((btn) => {
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Đã thêm giỏ hàng thành công!");
+      });
+    });
+      </script>
+  </body>
+</html>

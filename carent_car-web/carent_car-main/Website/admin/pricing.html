@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin - Quản lý giá bán</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+      .content {
+        margin-left: 220px;
+        padding: 30px 40px;
+        background: #f5f6fa;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 15px;
+      }
+      .topbar select,
+      .topbar input[type="text"],
+      .topbar button {
+        padding: 8px 14px;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+      .topbar select:hover,
+      .topbar input[type="text"]:hover {
+        border-color: #40739e;
+      }
+      .topbar button {
+        background: #40739e;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      .topbar button:hover {
+        background: #2f3640;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+      table th,
+      table td {
+        padding: 12px 15px;
+        text-align: center;
+      }
+      table thead {
+        background: #40739e;
+        color: #fff;
+        font-weight: 600;
+      }
+      table tbody tr {
+        transition: background 0.3s;
+      }
+      table tbody tr:nth-child(even) {
+        background: #f2f2f2;
+      }
+      table tbody tr:hover {
+        background: #dcdde1;
+      }
+      input.profit-input {
+        width: 60px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 5px;
+        transition: all 0.3s;
+      }
+      input.profit-input:focus {
+        border-color: #40739e;
+        box-shadow: 0 0 5px rgba(64, 115, 158, 0.5);
+      }
+
+      button.update-btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        background: #00a8ff;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button.update-btn:hover {
+        background: #05476b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 class="carent-logo" onclick="window.location.href='index-admin.html'">
+        Carent
+      </h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html" class="active"
+        ><i class="fas fa-tags"></i> Giá bán</a
+      >
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+
+    <div class="content">
+      <div class="topbar">
+        <div>
+          <label for="brandSelect">Chọn Hãng xe: </label>
+          <select id="brandSelect">
+            <option value="all" selected>Chọn tất cả</option>
+            <option value="Porsche">Porsche</option>
+            <option value="Ferrari">Ferrari</option>
+            <option value="Lamborghini">Lamborghini</option>
+            <option value="Audi">Audi</option>
+            <option value="Range Rover">Range Rover</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" id="searchInput" placeholder="Nhập tìm kiếm..." />
+          <button id="searchBtn">Tìm</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Hãng Xe</th>
+            <th>Số lượng</th>
+            <th>% Lợi Nhuận</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="priceTable">
+          <tr>
+            <td>1</td>
+            <td>Porsche</td>
+
+            <td>10</td>
+            <td><input class="profit-input" type="text" value="20%" /></td>
+            <td><button class="update-btn">Cập nhật</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Ferrari</td>
+
+            <td>12</td>
+            <td><input class="profit-input" type="text" value="25%" /></td>
+            <td><button class="update-btn">Cập nhật</button></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Lamborghini</td>
+
+            <td>2</td>
+            <td><input class="profit-input" type="text" value="7%" /></td>
+            <td><button class="update-btn">Cập nhật</button></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Audi</td>
+
+            <td>1</td>
+            <td><input class="profit-input" type="text" value="7%" /></td>
+            <td><button class="update-btn">Cập nhật</button></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Range Rover</td>
+
+            <td>15</td>
+            <td><input class="profit-input" type="text" value="30%" /></td>
+            <td><button class="update-btn">Cập nhật</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      document
+        .getElementById("brandSelect")
+        .addEventListener("change", function () {
+          if (this.value !== "all") {
+            window.location.href = "pricing1.html";
+          }
+        });
+      document
+        .getElementById("searchBtn")
+        .addEventListener("click", function () {
+          const query = document.getElementById("searchInput").value.trim();
+          if (query !== "") {
+            window.location.href = "checkprice.html";
+          }
+        });
+      document
+        .getElementById("searchInput")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            document.getElementById("searchBtn").click();
+          }
+        });
+      const updateBtns = document.querySelectorAll(".update-btn");
+      updateBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const row = this.closest("tr");
+          const profitInput = row.querySelector(".profit-input");
+          const newProfit = profitInput.value;
+          alert("Cập nhật % lợi nhuận thành công: " + newProfit);
+        });
+      });
+      const profitCells = document.querySelectorAll(".profit");
+      profitCells.forEach((cell) => {
+        const val = parseInt(cell.textContent.replace(/\./g, ""), 10);
+        cell.textContent = val.toLocaleString("vi-VN");
+      });
+    </script>
+  </body>
+</html>

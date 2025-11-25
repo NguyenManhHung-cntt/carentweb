@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tra cứu xuất hàng theo ngày</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+      }
+
+      .form-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      input[type="date"] {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #2980b9;
+        border: none;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #1f6fa3;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+      }
+
+      table th,
+      table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+      }
+
+      table th {
+        background: #3498db;
+        color: #fff;
+      }
+
+      .no-data {
+        margin-top: 20px;
+        text-align: center;
+        color: #e74c3c;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Tra cứu xuất hàng theo ngày</h2>
+
+      <div class="form-group">
+        <input type="date" id="searchDate" />
+        <button onclick="search()">Tra cứu</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function search() {
+        let date = document.getElementById("searchDate").value;
+
+        if (!date) {
+          document.getElementById(
+            "result"
+          ).innerHTML = `<p class="no-data">⚠ Vui lòng chọn ngày để tra cứu!</p>`;
+          return;
+        }
+
+        // Demo dữ liệu hiển thị mẫu
+        let demoTable = `
+        <table>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Người xuất</th>
+                <th>Thời gian</th>
+            </tr>
+            <tr>
+                <td>PX001</td>
+                <td>Chuột Logitech</td>
+                <td>10</td>
+                <td>Hùng</td>
+                <td>${date} 08:45</td>
+            </tr>
+            <tr>
+                <td>PX002</td>
+                <td>Bàn phím cơ</td>
+                <td>5</td>
+                <td>Hùng</td>
+                <td>${date} 10:12</td>
+            </tr>
+        </table>
+    `;
+
+        document.getElementById("result").innerHTML = demoTable;
+      }
+    </script>
+  </body>
+</html>

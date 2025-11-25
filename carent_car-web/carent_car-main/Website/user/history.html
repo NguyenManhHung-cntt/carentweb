@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử mua hàng - Carent</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f1f3f6;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(90deg, #101111, #101111);
+        padding: 20px 0;
+        color: #fff;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 28px;
+      }
+
+      /* Container */
+      .history-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #222;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #eee;
+        padding: 14px 12px;
+        text-align: center;
+      }
+
+      th {
+        background: #f7f9fb;
+        font-weight: 600;
+        color: #333;
+      }
+
+      tbody tr:hover {
+        background: #f5f7fa;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .status.pending {
+        background: #007bff;
+      }
+      .status.paid {
+        background: #28a745;
+      }
+      .status.received {
+        background: #17a2b8;
+      }
+      .status.cancelled {
+        background: #dc3545;
+      }
+
+      .btn-back {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        background: #00b894;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+      .btn-back:hover {
+        background: #019670;
+      }
+
+      /* Popup chi tiết */
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .popup:target {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .popup-content {
+        background: #fff;
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 800px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .popup-content h3 {
+        margin-top: 0;
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+
+      .close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        text-decoration: none;
+        font-size: 28px;
+        color: #555;
+      }
+      .close:hover {
+        color: #000;
+      }
+
+      /* Thông tin khách hàng */
+      .customer-info {
+        background: #f7f9fb;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #e6e6e6;
+      }
+      .customer-info h4 {
+        margin: 0 0 10px;
+        color: #333;
+      }
+      .customer-info p {
+        margin: 4px 0;
+        font-size: 14px;
+        color: #555;
+      }
+
+      /* Chi tiết sản phẩm */
+      .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+      .detail-item img {
+        width: 120px;
+        height: 90px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-right: 20px;
+      }
+      .detail-info h4 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+      .detail-info p {
+        margin: 4px 0;
+        font-size: 14px;
+        color: #555;
+      }
+      .detail-total {
+        text-align: right;
+        font-weight: 600;
+        margin-top: 10px;
+        color: #007bff;
+      }
+
+      @media (max-width: 768px) {
+        .detail-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .detail-item img {
+          margin-bottom: 10px;
+        }
+        .detail-total {
+          text-align: left;
+        }
+      }
+
+      /* Thông báo khi không có đơn */
+      .no-order {
+        text-align: center;
+        padding: 50px 0;
+        color: #777;
+        font-size: 18px;
+      }
+      /* Nút xem chi tiết */
+      .btn-detail {
+        display: inline-block;
+        padding: 6px 16px;
+        background: linear-gradient(135deg, #00b894, #019670);
+        color: #fff;
+        font-weight: 500;
+        font-size: 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      }
+      .btn-detail:hover {
+        background: linear-gradient(135deg, #019670, #00b894);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>CARENT - LỊCH SỬ MUA XE</h1>
+    </header>
+
+    <div class="history-container">
+      <h2>Danh sách đơn hàng</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mã đơn hàng</th>
+            <th>Ngày mua</th>
+            <th>Tổng tiền</th>
+            <th>Số sản phẩm</th>
+            <th>Trạng thái</th>
+            <th>Chi tiết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#A001</td>
+            <td>01/11/2025</td>
+            <td>11.000.000.000 VNĐ</td>
+            <td>1</td>
+            <td><span class="status paid">Đã thanh toán</span></td>
+            <td><a href="#popupA001" class="btn-detail">Xem</a></td>
+          </tr>
+          <tr>
+            <td>#A002</td>
+            <td>05/11/2025</td>
+            <td>9.000.000.000 VNĐ</td>
+            <td>2</td>
+            <td><span class="status received">Đã nhận</span></td>
+            <td><a href="#popupA002" class="btn-detail">Xem</a></td>
+          </tr>
+          <tr>
+            <td>#A003</td>
+            <td>10/11/2025</td>
+            <td>78.000.000.000 VNĐ</td>
+            <td>3</td>
+            <td><span class="status cancelled">Đã hủy</span></td>
+            <td><a href="#popupA003" class="btn-detail">Xem</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="text-align: center">
+        <a href="login_index.html" class="btn-back">⬅ Trở về trang chủ</a>
+      </div>
+    </div>
+
+    <!-- Popup A001 -->
+    <div id="popupA001" class="popup">
+      <div class="popup-content">
+        <a href="#" class="close">&times;</a>
+        <h3>Chi tiết đơn hàng #A001</h3>
+        <div class="customer-info">
+          <h4>Thông tin khách hàng</h4>
+          <p><strong>Họ tên:</strong> Cao Thái Phương Thanh</p>
+          <p><strong>SĐT:</strong> 0909123456</p>
+          <p><strong>Email:</strong> thanhcao@gmail.com</p>
+          <p><strong>Địa chỉ:</strong> 123 Đường ABC, Quận 1, TP.HCM</p>
+          <p><strong>Ngày giờ đặt:</strong> 01/11/2025</p>
+          <p><strong>Thanh toán:</strong> Ví Momo</p>
+          <p>
+            <strong>Trạng thái:</strong>
+            <span class="status paid">Đã thanh toán</span>
+          </p>
+        </div>
+        <div class="detail-item">
+          <img src="images/car-1.jpg" alt="Porsche 911 Turbo S" />
+          <div class="detail-info">
+            <h4>Porsche 911 Turbo S</h4>
+            <p>Giá: 11.000.000.000 VNĐ</p>
+            <p>Số lượng: 1</p>
+          </div>
+        </div>
+        <div class="detail-total">Tổng giá trị: 11.000.000.000 VNĐ</div>
+      </div>
+    </div>
+
+    <!-- Popup A002 -->
+    <div id="popupA002" class="popup">
+      <div class="popup-content">
+        <a href="#" class="close">&times;</a>
+        <h3>Chi tiết đơn hàng #A002</h3>
+        <div class="customer-info">
+          <h4>Thông tin khách hàng</h4>
+          <p><strong>Họ tên:</strong> Phạm Thế Bảo</p>
+          <p><strong>SĐT:</strong> 0912345678</p>
+          <p><strong>Email:</strong> ptbao@gmail.com</p>
+          <p>
+            <strong>Địa chỉ:</strong> 456 Đường XYZ, Quận Bình Thạnh, TP.HCM
+          </p>
+          <p><strong>Ngày giờ đặt:</strong> 05/11/2025</p>
+          <p><strong>Thanh toán:</strong> Khi nhận hàng</p>
+          <p>
+            <strong>Trạng thái:</strong>
+            <span class="status received">Đã nhận</span>
+          </p>
+        </div>
+        <div class="detail-item">
+          <img src="images/car-2.jpg" alt="Audi Q8 Sportback" />
+          <div class="detail-info">
+            <h4>Audi Q8 Sportback</h4>
+            <p>Giá: 4.500.000.000 VNĐ</p>
+            <p>Số lượng: 2</p>
+          </div>
+        </div>
+        <div class="detail-total">Tổng giá trị: 9.000.000.000 VNĐ</div>
+      </div>
+    </div>
+
+    <!-- Popup A003 -->
+    <div id="popupA003" class="popup">
+      <div class="popup-content">
+        <a href="#" class="close">&times;</a>
+        <h3>Chi tiết đơn hàng #A003</h3>
+        <div class="customer-info">
+          <h4>Thông tin khách hàng</h4>
+          <p><strong>Họ tên:</strong> Phan Tấn Quốc</p>
+          <p><strong>SĐT:</strong> 0909123456</p>
+          <p><strong>Email:</strong> ptq@gmail.com</p>
+          <p><strong>Địa chỉ:</strong> 35 Phan Bội Châu, Quận 3, TP.HCM</p>
+          <p><strong>Ngày giờ đặt:</strong> 10/11/2025</p>
+          <p><strong>Thanh toán:</strong> Chuyển khoản</p>
+          <p>
+            <strong>Trạng thái:</strong>
+            <span class="status cancelled">Đã hủy</span>
+          </p>
+        </div>
+        <div class="detail-item">
+          <img src="images/car-6.webp" alt="Lamborghini Urus" />
+          <div class="detail-info">
+            <h4>Lamborghini Urus</h4>
+            <p>Giá: 24.000.000.000 VNĐ</p>
+            <p>Số lượng: 1</p>
+          </div>
+        </div>
+        <div class="detail-item">
+          <img src="images/car-17.avif" alt="Ferrari LaFerrari" />
+          <div class="detail-info">
+            <h4>Ferrari LaFerrari</h4>
+            <p>Giá: 27.000.000.000 VNĐ</p>
+            <p>Số lượng: 2</p>
+          </div>
+        </div>
+        <div class="detail-total">Tổng giá trị: 78.000.000.000 VNĐ</div>
+      </div>
+    </div>
+  </body>
+</html>

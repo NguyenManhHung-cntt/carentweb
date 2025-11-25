@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porsche 911 Turbo S – Chi tiết</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #0c0c0c;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+        animation: fadeUp 1s ease-in-out;
+      }
+      .main-images {
+        position: relative;
+        height: 500px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 30px rgba(255, 0, 0, 0.3);
+        margin-bottom: 25px;
+      }
+
+      .main-images input {
+        display: none;
+      }
+
+      .main-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        border-radius: 12px;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out, transform 0.4s ease;
+        cursor: zoom-in;
+      }
+
+      .main-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 35px rgba(255, 0, 0, 0.35);
+      }
+
+      #m1:checked ~ .img1,
+      #m2:checked ~ .img2,
+      #m3:checked ~ .img3,
+      #m4:checked ~ .img4 {
+        opacity: 1;
+        z-index: 1;
+      }
+
+      h1 {
+        margin: 25px 0 10px;
+        font-size: 45px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .price {
+        font-size: 30px;
+        font-weight: bold;
+        color: #f20530;
+        margin-bottom: 25px;
+        text-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+      }
+      .gallery {
+        display: flex;
+        gap: 15px;
+        margin: 25px 0;
+      }
+
+      .gallery label {
+        cursor: pointer;
+        flex: 1;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        transition: 0.25s ease;
+        display: block;
+        opacity: 0.8;
+      }
+
+      .gallery img:hover {
+        opacity: 1;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        transform: translateY(-5px);
+      }
+
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 30px 0;
+        animation: fadeUp 1s ease;
+        animation-delay: 0.2s;
+      }
+
+      .spec-item {
+        background: #161616;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #f20530;
+        font-size: 15px;
+        transition: 0.25s;
+      }
+
+      .spec-item:hover {
+        transform: translateX(5px);
+        background: #1e1e1e;
+      }
+
+      .description {
+        margin-top: 30px;
+        line-height: 1.7;
+        opacity: 0.9;
+        animation: fadeUp 1s ease;
+        animation-delay: 0.3s;
+      }
+
+      .btn-group {
+        margin-top: 35px;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 16px;
+        margin-right: 12px;
+        font-weight: bold;
+        display: inline-block;
+        transition: 0.3s;
+      }
+
+      .btn-buy {
+        background: #f20530;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      }
+
+      .btn-buy:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 28px rgba(255, 0, 0, 0.5);
+      }
+
+      .btn-contact {
+        border: 2px solid #fff;
+        color: #fff;
+      }
+
+      .btn-contact:hover {
+        background: #fff;
+        color: #000;
+        transform: scale(1.06);
+      }
+      .review-section h2 {
+        font-size: 32px;
+        letter-spacing: 1px;
+        color: #f20530;
+        text-shadow: 0 0 6px rgba(242, 5, 48, 0.6);
+        margin-bottom: 25px;
+      }
+      .review-card {
+        background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+        padding: 25px 30px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        border-left: 6px solid #f20530;
+        box-shadow: 0 6px 20px rgba(242, 5, 48, 0.15);
+        transition: 0.4s;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #eee;
+      }
+      .review-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(242, 5, 48, 0.25);
+        background: linear-gradient(135deg, #222, #0a0a0a);
+      }
+      .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+        font-size: 32px;
+        margin: 10px 0 20px;
+      }
+
+      .star-rating input {
+        display: none;
+      }
+
+      .star-rating label {
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s, transform 0.2s;
+        margin-left: 5px;
+      }
+
+      .star-rating label:hover,
+      .star-rating label:hover ~ label {
+        color: #f20530;
+        transform: scale(1.2);
+      }
+
+      .star-rating input:checked ~ label {
+        color: #fff;
+      }
+      #star1:checked ~ label[for="star1"],
+      #star2:checked ~ label[for="star2"],
+      #star3:checked ~ label[for="star3"],
+      #star4:checked ~ label[for="star4"],
+      #star5:checked ~ label[for="star5"] {
+        color: #f20530;
+      }
+
+      #star2:checked ~ label[for="star1"] {
+        color: #f20530;
+      }
+      #star3:checked ~ label[for="star1"],
+      #star3:checked ~ label[for="star2"] {
+        color: #f20530;
+      }
+      #star4:checked ~ label[for="star1"],
+      #star4:checked ~ label[for="star2"],
+      #star4:checked ~ label[for="star3"] {
+        color: #f20530;
+      }
+      #star5:checked ~ label[for="star1"],
+      #star5:checked ~ label[for="star2"],
+      #star5:checked ~ label[for="star3"],
+      #star5:checked ~ label[for="star4"] {
+        color: #f20530;
+      }
+
+      .star-rating label:active {
+        transform: scale(1.3);
+      }
+      .review-form h3 {
+        color: #f20530;
+        margin-bottom: 15px;
+        text-shadow: 0 0 6px rgba(242, 5, 48, 0.5);
+      }
+      .review-form input,
+      .review-form textarea,
+      .review-form select {
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 15px;
+        margin-bottom: 12px;
+        border: 1px solid #333;
+        transition: 0.3s;
+        width: 100%;
+      }
+      .review-form input:focus,
+      .review-form textarea:focus,
+      .review-form select:focus {
+        outline: none;
+        border-color: #f20530;
+        box-shadow: 0 0 10px rgba(242, 5, 48, 0.3);
+      }
+      .review-form button {
+        background: linear-gradient(45deg, #f20530, #a10020);
+        color: #fff;
+        font-weight: bold;
+        padding: 12px 28px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .review-form button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(242, 5, 48, 0.5);
+      }
+      .navbar {
+        width: 100%;
+        background: #111;
+        padding: 15px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        border-bottom: 1px solid #222;
+        box-shadow: 0 4px 25px rgba(255, 0, 0, 0.2);
+      }
+
+      .logo a {
+        font-size: 28px;
+        font-weight: 800;
+        color: #f20530;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-shadow: 0 0 10px rgba(242, 5, 48, 0.5);
+        transition: 0.3s;
+      }
+
+      .logo a:hover {
+        color: #fff;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .btn-home {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #f20530;
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .btn-home:hover {
+        background: #a10020;
+        box-shadow: 0 0 15px rgba(242, 5, 48, 0.6);
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <header class="navbar">
+    <div class="logo"><a href="login_index.html">CARENT</a></div>
+
+    <nav>
+      <ul>
+        <li><a href="login_index.html" class="btn-home">Trang Chủ</a></li>
+      </ul>
+    </nav>
+  </header>
+  <body>
+    <div class="container">
+      <div class="main-images">
+        <input type="radio" id="m1" name="main" checked />
+        <input type="radio" id="m2" name="main" />
+        <input type="radio" id="m3" name="main" />
+        <input type="radio" id="m4" name="main" />
+
+        <div
+          class="main-image img1"
+          style="background-image: url('images/car-1.jpg')"
+        ></div>
+        <div
+          class="main-image img2"
+          style="background-image: url('images/nt911-4.jpg')"
+        ></div>
+        <div
+          class="main-image img3"
+          style="background-image: url('images/nt911-2.jpg')"
+        ></div>
+        <div
+          class="main-image img4"
+          style="background-image: url('images/911-1.jpg')"
+        ></div>
+      </div>
+
+      <h1>Porsche 911 Turbo S</h1>
+      <div class="price">11.500.000.000 VNĐ</div>
+      <div class="gallery">
+        <label for="m1"><img src="images/car-1.jpg" /></label>
+        <label for="m2"><img src="images/nt911-4.jpg" /></label>
+        <label for="m3"><img src="images/nt911-2.jpg" /></label>
+        <label for="m4"><img src="images/911-1.jpg" /></label>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><strong>Số chỗ:</strong> 4 chỗ</div>
+        <div class="spec-item"><strong>Năm sản xuất:</strong> 2023</div>
+        <div class="spec-item"><strong>Năng lượng:</strong> Xăng</div>
+        <div class="spec-item"><strong>Công suất:</strong> 443 HP</div>
+        <div class="spec-item"><strong>Tốc độ tối đa:</strong> 293 km/h</div>
+        <div class="spec-item"><strong>0-100 km/h:</strong> 3.6 giây</div>
+        <div class="spec-item"><strong>Hộp số:</strong> Tự động 8 cấp</div>
+        <div class="spec-item"><strong>Truyền động:</strong> Cầu sau (RWD)</div>
+        <div class="spec-item"><strong>Xuất xứ:</strong> Đức</div>
+      </div>
+      <div class="description">
+        Porsche 911 Turbo S là siêu xe thể thao sang trọng, hiệu suất vận hành
+        vượt trội và thiết kế lôi cuốn đậm chất khí động học. Mang đến trải
+        nghiệm lái đầy cảm xúc và đẳng cấp thượng lưu dành cho giới đam mê tốc
+        độ.
+      </div>
+      <div class="btn-group">
+        <a href="cart.html" class="btn btn-buy">Mua Ngay</a>
+        <a href="#" class="btn btn-contact" id="addCarBtn">Thêm Xe</a>
+      </div>
+      <script>
+        const addCarBtn = document.getElementById("addCarBtn");
+        addCarBtn.addEventListener("click", function (event) {
+          event.preventDefault();
+          alert("Đã thêm xe thành công!");
+        });
+      </script>
+      <div class="review-section">
+        <h2>Đánh giá khách hàng</h2>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          “Hiệu suất khủng khiếp, cảm giác lái không gì sánh bằng!”
+          <br /><strong>- Hữu Đức</strong>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          “Xe quá chất, nội thất đỉnh cao!”
+          <br /><strong>- Đức Huy</strong>
+        </div>
+        <div class="review-form">
+          <h3>Gửi đánh giá của bạn</h3>
+          <form onsubmit="alert('Đã gửi đánh giá thành công!'); return false;">
+            <input type="text" placeholder="Tên của bạn" required />
+            <textarea placeholder="Nhận xét của bạn" required></textarea>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5" required />
+              <label for="star5" title="5 sao">★</label>
+
+              <input type="radio" id="star4" name="rating" value="4" />
+              <label for="star4" title="4 sao">★</label>
+
+              <input type="radio" id="star3" name="rating" value="3" />
+              <label for="star3" title="3 sao">★</label>
+
+              <input type="radio" id="star2" name="rating" value="2" />
+              <label for="star2" title="2 sao">★</label>
+
+              <input type="radio" id="star1" name="rating" value="1" />
+              <label for="star1" title="1 sao">★</label>
+            </div>
+            <button type="submit">Gửi đánh giá</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

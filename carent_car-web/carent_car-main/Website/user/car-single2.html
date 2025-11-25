@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lamborghini Sian Roadster – Thông tin chi tiết</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #0b0c0b;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 60px auto;
+        padding: 20px;
+      }
+      .main-images {
+        position: relative;
+        height: 550px;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 0 45px rgba(127, 227, 0, 0.25);
+        margin-bottom: 25px;
+      }
+
+      .main-images input {
+        display: none;
+      }
+
+      .main-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+      }
+
+      #m1:checked ~ .img1,
+      #m2:checked ~ .img2,
+      #m3:checked ~ .img3,
+      #m4:checked ~ .img4 {
+        opacity: 1;
+        z-index: 1;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 42px;
+        font-weight: bold;
+        color: #7fe300;
+        text-shadow: 0 0 12px rgba(127, 227, 0, 0.45);
+      }
+
+      .price {
+        font-size: 30px;
+        font-weight: bold;
+        color: #7fe300;
+        margin-bottom: 25px;
+        text-shadow: 0 0 14px rgba(127, 227, 0, 0.5);
+      }
+      .gallery {
+        display: flex;
+        gap: 14px;
+        margin: 25px 0;
+      }
+
+      .gallery label {
+        cursor: pointer;
+        flex: 1;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        transition: 0.25s;
+        display: block;
+      }
+
+      .gallery img:hover {
+        border-color: #7fe300;
+        transform: translateY(-5px);
+        box-shadow: 0 0 18px rgba(127, 227, 0, 0.55);
+      }
+
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 35px 0;
+      }
+
+      .spec-item {
+        background: #141614;
+        padding: 16px;
+        border-radius: 10px;
+        border-left: 4px solid #7fe300;
+        transition: 0.3s;
+      }
+
+      .spec-item:hover {
+        background: #1a1d1a;
+        transform: scale(1.04);
+      }
+
+      .description {
+        margin-top: 30px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: #dcdcdc;
+      }
+
+      .btn-group {
+        margin-top: 35px;
+      }
+
+      .btn {
+        padding: 14px 28px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        margin-right: 10px;
+        display: inline-block;
+        cursor: pointer;
+        transition: 0.25s;
+        text-decoration: none;
+      }
+
+      .btn-buy {
+        background: #7fe300;
+        color: #000;
+        box-shadow: 0 0 20px rgba(127, 227, 0, 0.55);
+      }
+
+      .btn-buy:hover {
+        background: #000;
+        color: #7fe300;
+        border: 2px solid #7fe300;
+        transform: scale(1.09);
+      }
+
+      .btn-contact {
+        background: transparent;
+        border: 2px solid #7fe300;
+        color: #7fe300;
+      }
+
+      .btn-contact:hover {
+        background: #7fe300;
+        color: #000;
+        transform: scale(1.08);
+      }
+
+      .review-section {
+        margin-top: 55px;
+      }
+
+      .review-card {
+        background: #151715;
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid #7fe300;
+        margin-bottom: 18px;
+      }
+
+      .stars {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+      .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+        font-size: 28px;
+        margin: 10px 0 20px;
+      }
+
+      .star-rating input {
+        display: none;
+      }
+
+      .star-rating label {
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s, transform 0.2s;
+        margin-left: 5px;
+      }
+
+      .star-rating label:hover,
+      .star-rating label:hover ~ label {
+        color: #7fe300;
+        transform: scale(1.2);
+      }
+      #star1:checked ~ label[for="star1"] {
+        color: #7fe300;
+      }
+      #star2:checked ~ label[for="star2"],
+      #star2:checked ~ label[for="star1"] {
+        color: #7fe300;
+      }
+      #star3:checked ~ label[for="star3"],
+      #star3:checked ~ label[for="star2"],
+      #star3:checked ~ label[for="star1"] {
+        color: #7fe300;
+      }
+      #star4:checked ~ label[for="star4"],
+      #star4:checked ~ label[for="star3"],
+      #star4:checked ~ label[for="star2"],
+      #star4:checked ~ label[for="star1"] {
+        color: #7fe300;
+      }
+      #star5:checked ~ label[for="star5"],
+      #star5:checked ~ label[for="star4"],
+      #star5:checked ~ label[for="star3"],
+      #star5:checked ~ label[for="star2"],
+      #star5:checked ~ label[for="star1"] {
+        color: #7fe300;
+      }
+
+      .star-rating label:active {
+        transform: scale(1.3);
+      }
+      .review-card input,
+      .review-card textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: none;
+        resize: vertical;
+      }
+      .navbar {
+        width: 100%;
+        background: #111;
+        padding: 15px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        border-bottom: 1px solid #222;
+        box-shadow: 0 4px 25px rgba(127, 227, 0, 0.2);
+      }
+
+      .logo a {
+        font-size: 28px;
+        font-weight: 800;
+        color: #7fe300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-shadow: 0 0 12px rgba(127, 227, 0, 0.5);
+        transition: 0.3s;
+      }
+
+      .logo a:hover {
+        color: #fff;
+        text-shadow: 0 0 18px rgba(127, 227, 0, 0.7);
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .btn-home {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #7fe300;
+        color: #ffffff;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .btn-home:hover {
+        background: #000;
+        color: #7fe300;
+        box-shadow: 0 0 15px rgba(127, 227, 0, 0.55);
+        transform: scale(1.05);
+      }
+      .container {
+        margin-top: 110px;
+      }
+    </style>
+  </head>
+  <header class="navbar">
+    <div class="logo"><a href="login_index.html">CARENT</a></div>
+
+    <nav>
+      <ul>
+        <li><a href="login_index.html" class="btn-home">Trang Chủ</a></li>
+      </ul>
+    </nav>
+  </header>
+  <body>
+    <div class="container">
+      <div class="main-images">
+        <input type="radio" id="m1" name="main" checked />
+        <input type="radio" id="m2" name="main" />
+        <input type="radio" id="m3" name="main" />
+        <input type="radio" id="m4" name="main" />
+
+        <div
+          class="main-image img1"
+          style="background-image: url('images/car-5.webp')"
+        ></div>
+        <div
+          class="main-image img2"
+          style="background-image: url('images/lam1.jpg')"
+        ></div>
+        <div
+          class="main-image img3"
+          style="background-image: url('images/lam2.webp')"
+        ></div>
+        <div
+          class="main-image img4"
+          style="background-image: url('images/lam3.jpg')"
+        ></div>
+      </div>
+
+      <h1>Lamborghini Sian Roadster</h1>
+      <div class="price">22.300.000.000 VNĐ</div>
+
+      <div class="gallery">
+        <label for="m1"><img src="images/car-5.webp" /></label>
+        <label for="m2"><img src="images/lam1.jpg" /></label>
+        <label for="m3"><img src="images/lam2.webp" /></label>
+        <label for="m4"><img src="images/lam3.jpg" /></label>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item"><strong>Số chỗ:</strong> 2 chỗ</div>
+        <div class="spec-item"><strong>Năm sản xuất:</strong> 2023</div>
+        <div class="spec-item"><strong>Năng lượng:</strong> Hybrid</div>
+        <div class="spec-item"><strong>Công suất:</strong> 819 HP</div>
+        <div class="spec-item"><strong>Tốc độ tối đa:</strong> 350 km/h</div>
+        <div class="spec-item"><strong>0-100 km/h:</strong> 2.8 giây</div>
+        <div class="spec-item"><strong>Hộp số:</strong> 7 cấp bán tự động</div>
+        <div class="spec-item"><strong>Truyền động:</strong> AWD</div>
+        <div class="spec-item"><strong>Xuất xứ:</strong> Italia</div>
+      </div>
+
+      <div class="description">
+        Lamborghini Sian Roadster là siêu xe hybrid đầu tiên của Lamborghini,
+        kết hợp động cơ V12 huyền thoại và công nghệ siêu tụ điện hiện đại.
+        Thiết kế tối ưu khí động học cùng hiệu suất đỉnh cao giúp Sian trở thành
+        một biểu tượng mới của tốc độ và tương lai.
+      </div>
+
+      <div class="btn-group">
+        <a href="cart.html" class="btn btn-buy">Mua Ngay</a>
+        <a href="#" class="btn btn-contact" id="addCarBtn">Thêm Xe</a>
+      </div>
+      <script>
+        const addCarBtn = document.getElementById("addCarBtn");
+        addCarBtn.addEventListener("click", function (event) {
+          event.preventDefault();
+          alert("Đã thêm xe thành công!");
+        });
+      </script>
+      <div class="review-section">
+        <h2>Đánh giá khách hàng</h2>
+
+        <div class="review-card">
+          <div class="stars">★ ★ ★ ★ ★</div>
+          “Quá mạnh mẽ và cực kỳ tương lai! Một kiệt tác của Lamborghini!”
+          <br /><strong>- Ngọc Long</strong>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★ ★ ★ ★ ☆</div>
+          “Đúng chất siêu xe top đầu! Giá hơi chát nhưng đáng đồng tiền.”
+          <br /><strong>- Đức Bảo</strong>
+        </div>
+        <div class="review-card" style="border-left-color: #7fe300">
+          <h3>Gửi đánh giá của bạn</h3>
+          <form onsubmit="alert('Đã gửi đánh giá thành công!'); return false;">
+            <input type="text" placeholder="Tên của bạn" required />
+            <textarea placeholder="Nhận xét của bạn" required></textarea>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5" required />
+              <label for="star5" title="5 sao">★</label>
+
+              <input type="radio" id="star4" name="rating" value="4" />
+              <label for="star4" title="4 sao">★</label>
+
+              <input type="radio" id="star3" name="rating" value="3" />
+              <label for="star3" title="3 sao">★</label>
+
+              <input type="radio" id="star2" name="rating" value="2" />
+              <label for="star2" title="2 sao">★</label>
+
+              <input type="radio" id="star1" name="rating" value="1" />
+              <label for="star1" title="1 sao">★</label>
+            </div>
+
+            <button type="submit" class="btn btn-buy">Gửi đánh giá</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

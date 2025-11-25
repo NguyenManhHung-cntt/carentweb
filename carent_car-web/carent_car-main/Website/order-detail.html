@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết đơn hàng - Carent</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+.order-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+.order-wrapper h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #800020;
+  font-weight: 700;
+}
+.customer-info {
+  background: #fafafa;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-left: 4px solid #800020;
+}
+
+.customer-info p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.customer-info strong {
+  color: #800020;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table thead {
+  background: #800020;
+  color: #fff;
+}
+
+table th,
+table td {
+  padding: 14px 10px;
+  font-size: 15px;
+  text-align: center;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+table tbody tr:hover {
+  background: #fdf1f5;
+  transition: 0.2s;
+}
+
+table img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  table img {
+    width: 60px;
+    height: 40px;
+  }
+
+  table th, table td {
+    padding: 10px 5px;
+    font-size: 13px;
+  }
+
+  .order-wrapper {
+    padding: 20px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+      <header>
+      <div class="header-inner">
+        <div class="logo" onclick="location.href='login_index.html'">
+          <h1>CARENT</h1>
+        </div>   
+        <nav class="nav">
+          <a href="login_index.html">Trang chủ</a>
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-car"></i> Danh mục xe
+            </button>
+            <div class="dropdown-content">
+              <a href="product_sedan.html">Sedan</a>
+              <a href="product_suv.html">SUV</a>
+              <a href="product_sport.html">Thể thao</a>
+              <a href="product_electric.html">Xe điện</a>
+              <a href="product_luxury.html">Xe sang</a>
+            </div>
+          </div>
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm xe..." />
+            <a class="btn" href="search.html">Tìm kiếm</a>
+          </div>
+        </nav>
+    
+        <div class="header-right">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-user"></i> Xin chào, Cao Thái Phương Thanh
+            </button>
+            <div class="dropdown-content">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i> Thông tin đăng nhập
+              </a>
+              <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử mua hàng
+              </a>
+              <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+              </a>
+            </div>
+          </div>
+    
+          <button class="cart-btn" onclick="location.href='cart.html'">
+            <i class="fa-solid fa-cart-shopping"></i> 
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="order-wrapper">
+      <h2>Chi tiết đơn hàng</h2>
+      <div class="customer-info">
+        <p><strong>Mã đơn:</strong> A001</p>
+        <p><strong>Ngày đặt:</strong> 01/01/2025</p>
+        <p><strong>Trạng thái:</strong> Đã xác nhận</p>
+        <p><strong>Họ và tên:</strong> Cao Thái Phương Thanh</p>
+        <p><strong>Email:</strong> thanhcao@gmail.com</p>
+        <p>
+          <strong>Địa chỉ:</strong> 273 An Dương Vương, Phường Chợ Quán, TP. Hồ
+          Chí Minh
+        </p>
+        <p><strong>Số điện thoại:</strong> 0909 022 966</p>
+        <p><strong>Phương thức thanh toán:</strong> Thanh toán khi nhận hàng</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ảnh</th>
+            <th>Tên xe</th>
+            <th>Giá tiền</th>
+            <th>Số lượng</th>
+            <th>Tổng tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="images/car-2.jpg" alt="Audi Q8" /></td>
+            <td>Audi Q8</td>
+            <td>4.500.000.000 VNĐ</td>
+            <td>1</td>
+            <td>4.500.000.000 VNĐ</td>
+          </tr>
+          <tr>
+            <td><img src="images/car-1.jpg" alt="Porsche 911" /></td>
+            <td>Porsche 911</td>
+            <td>11.500.000.000 VNĐ</td>
+            <td>1</td>
+            <td>11.500.000.000 VNĐ</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="order-total">Tổng cộng: 16.000.000.000 VNĐ</div>
+    </div>
+    <footer>
+      <p>&copy; 2025 Carent - Website bán xe cao cấp. Mọi quyền được bảo lưu.</p>
+      <p>
+        Liên hệ:
+        <a href="mailto:info@carent.vn" style="color: #ffd6d6">info@carent.vn</a>
+      </p>
+    </footer>
+  </body>
+</html>

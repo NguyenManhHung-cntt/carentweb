@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thêm Xe - Carent Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+<style>
+  .container {
+    padding: 30px 40px;
+    margin-left: 260px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 750px;
+    margin-top: 50px;
+  }
+
+  h2 {
+    color: #8b1538;
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+  }
+
+  label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  input[type="text"],
+  input[type="file"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #b82b42;
+    box-shadow: 0 0 8px rgba(184,43,66,0.25);
+  }
+
+  h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #8b1538;
+    border-bottom: 2px solid #8b1538;
+    padding-bottom: 6px;
+    font-size: 1.1rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg,#8b1538,#b82b42);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+  }
+
+  button:hover {
+    background: linear-gradient(90deg,#a61f45,#c43c54);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(171,40,66,0.3);
+  }
+
+  .btn-back {
+    background: #6c757d;
+  }
+  .btn-back:hover {
+    background: #495057;
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .container {
+      margin-left: 20px;
+      margin-right: 20px;
+      padding: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html" class="active"
+        ><i class="fas fa-boxes-stacked"></i> Sản phẩm</a
+      >
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+  <div class="container">
+    <h2>Thêm Xe Mới</h2>
+    <form id="addCarForm" enctype="multipart/form-data">
+      <label for="carName">Tên xe</label>
+      <input type="text" id="carName" name="carName" placeholder="Nhập tên xe..." required />
+
+      <label for="carBrand">Hãng</label>
+      <select id="carBrand" name="carBrand" required>
+        <option value="">-- Chọn hãng --</option>
+        <option>Porsche</option>
+        <option>Audi</option>
+        <option>Lamborghini</option>
+        <option>McLaren</option>
+        <option>Range Rover</option>
+        <option>Ferrari</option>
+      </select>
+
+      <label for="carType">Loại xe</label>
+      <select id="carType" name="carType" required>
+        <option value="">-- Chọn loại xe --</option>
+        <option>Couple</option>
+        <option>Sedan</option>
+        <option>SUV</option>
+        <option>Supercar</option>
+        <option>Classic</option>
+        <option>Track</option>
+      </select>
+
+      <label for="carPrice">Giá (VNĐ)</label>
+      <input type="text" id="carPrice" name="carPrice" placeholder="Nhập giá xe..." required />
+
+      <label for="carImage">Hình ảnh</label>
+      <input type="file" id="carImage" name="carImage" accept="image/*" required />
+
+      <label for="carStatus">Trạng thái</label>
+      <select id="carStatus" name="carStatus" required>
+        <option>Hiển thị</option>
+        <option>Ẩn</option>
+      </select>
+
+      <h3 style="margin-top:20px; color:#8b1538;">Thông số chi tiết</h3>
+
+      <label for="seats">Số chỗ</label>
+      <input type="text" id="seats" name="seats" placeholder="Ví dụ: 4 chỗ" />
+
+      <label for="year">Năm sản xuất</label>
+      <input type="text" id="year" name="year" placeholder="Ví dụ: 2023" />
+
+      <label for="energy">Năng lượng</label>
+      <input type="text" id="energy" name="energy" placeholder="Xăng/Dầu/Điện..." />
+
+      <label for="power">Công suất (HP)</label>
+      <input type="text" id="power" name="power" placeholder="Ví dụ: 450 HP" />
+
+      <label for="topSpeed">Tốc độ tối đa (km/h)</label>
+      <input type="text" id="topSpeed" name="topSpeed" placeholder="Ví dụ: 300 km/h" />
+
+      <label for="zeroToHundred">0-100 km/h (giây)</label>
+      <input type="text" id="zeroToHundred" name="zeroToHundred" placeholder="Ví dụ: 4.2 giây" />
+
+      <label for="gearbox">Hộp số</label>
+      <input type="text" id="gearbox" name="gearbox" placeholder="Ví dụ: Tự động 8 cấp" />
+
+      <label for="drive">Truyền động</label>
+      <input type="text" id="drive" name="drive" placeholder="Ví dụ: AWD / RWD / FWD" />
+
+      <label for="origin">Xuất xứ</label>
+      <input type="text" id="origin" name="origin" placeholder="Ví dụ: Đức" />
+
+      <label for="description">Mô tả</label>
+      <textarea id="description" name="description" rows="4" placeholder="Nhập mô tả chi tiết về xe..."></textarea>
+
+      <button type="submit">Lưu xe</button>
+      <button type="button" class="btn-back" onclick="window.location.href='products.html'">Quay lại</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('addCarForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('carName').value;
+      const brand = document.getElementById('carBrand').value;
+      const type = document.getElementById('carType').value;
+      const price = document.getElementById('carPrice').value;
+      const status = document.getElementById('carStatus').value;
+      const image = document.getElementById('carImage').files[0];
+
+      const specs = {
+        seats: document.getElementById('seats').value,
+        year: document.getElementById('year').value,
+        energy: document.getElementById('energy').value,
+        power: document.getElementById('power').value,
+        topSpeed: document.getElementById('topSpeed').value,
+        zeroToHundred: document.getElementById('zeroToHundred').value,
+        gearbox: document.getElementById('gearbox').value,
+        drive: document.getElementById('drive').value,
+        origin: document.getElementById('origin').value,
+        description: document.getElementById('description').value
+      };
+
+      if(!image) {
+        alert('Vui lòng chọn hình ảnh xe!');
+        return;
+      }
+
+      alert(`Xe "${name}" đã được lưu thành công!
+Hình ảnh: ${image.name}
+Loại xe: ${type}
+Thông số:
+Số chỗ: ${specs.seats}
+Năm sản xuất: ${specs.year}
+Năng lượng: ${specs.energy}
+Công suất: ${specs.power}
+Tốc độ tối đa: ${specs.topSpeed}
+0-100 km/h: ${specs.zeroToHundred}
+Hộp số: ${specs.gearbox}
+Truyền động: ${specs.drive}
+Xuất xứ: ${specs.origin}
+Mô tả: ${specs.description}`);
+
+      window.location.href = 'products.html';
+    });
+    const priceInput = document.getElementById('carPrice');
+
+  // Hàm định dạng số thành VNĐ kiểu 1.000.000
+  function formatPrice(value) {
+    // Xóa hết ký tự không phải số
+    let num = value.replace(/\D/g, '');
+    if(!num) return '';
+    return num.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  // Khi người dùng nhập, tự động định dạng
+  priceInput.addEventListener('input', (e) => {
+    const cursorPos = e.target.selectionStart; // lưu vị trí con trỏ
+    e.target.value = formatPrice(e.target.value);
+    e.target.selectionStart = e.target.selectionEnd = cursorPos; // giữ con trỏ
+  });
+  </script>
+</body>
+</html>

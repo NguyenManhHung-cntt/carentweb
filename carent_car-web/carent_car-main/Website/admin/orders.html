@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý đơn hàng | Carent Admin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+      .content {
+        margin-left: 240px;
+        padding: 20px;
+        min-height: 100vh;
+      }
+      header {
+        background: white;
+        padding: 15px;
+        font-size: 22px;
+        font-weight: 600;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        text-align: center;
+      }
+      th {
+        background: #1b2a49;
+        color: white;
+        padding: 12px;
+        font-size: 14px;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #e8edf3;
+        font-size: 15px;
+      }
+      tr:hover {
+        background: #f0f4f8;
+      }
+      .status {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-block;
+      }
+      .Mới {
+        background: #ffeeba;
+        color: #a07800;
+      }
+      .Đã_xử_lý {
+        background: #cfe2ff;
+        color: #004085;
+      }
+      .Đã_giao {
+        background: #d4edda;
+        color: #155724;
+      }
+      .Hủy {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .filter-container {
+        display: flex;
+        gap: 20px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #1b2a49, #2b3a6b);
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .filter-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .filter-item label {
+        font-weight: 600;
+        color: #f1f1f1;
+        margin-bottom: 6px;
+      }
+      .filter-item input,
+      .filter-item select {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #d8dce2;
+        outline: none;
+      }
+      #modal,
+      #updateModal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        justify-content: center;
+        align-items: center;
+      }
+      #modalBox,
+      #updateBox {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 400px;
+        max-width: 90%;
+      }
+      #modalBox h5,
+      #updateBox h5 {
+        margin-bottom: 15px;
+      }
+      #modalBox .close-btn,
+      #updateBox .close-btn {
+        background: #a4a4a4;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      #modalBox .detail {
+        margin-bottom: 8px;
+      }
+      .contact-btn {
+        background: #17a2b8;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .contact-btn:hover {
+        background: #138496;
+      }
+      .update-select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+      }
+      .update-btn-confirm {
+        background: #138496;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .update-btn-confirm:hover {
+        background: #138496;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html" class="active"
+        ><i class="fas fa-receipt"></i> Đơn hàng</a
+      >
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+
+    <div class="content">
+      <header>Quản lý đơn hàng</header>
+      <form onsubmit="window.location='orders1.html'; return false;">
+        <div class="filter-container">
+          <div class="filter-item">
+            <label>Từ ngày</label><input type="date" name="from_date" />
+          </div>
+          <div class="filter-item">
+            <label>Đến ngày</label><input type="date" name="to_date" />
+          </div>
+          <div class="filter-item">
+            <label>Trạng thái</label>
+            <select name="status">
+              <option value="">Tất cả</option>
+              <option value="Mới">Mới đặt</option>
+              <option value="Đã_xử_lý">Đã xử lý</option>
+              <option value="Đã_giao">Đã giao</option>
+              <option value="Hủy">Hủy</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <button type="submit" class="btn btn-info mt-3">Tra cứu</button>
+          </div>
+        </div>
+      </form>
+
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Ngày đặt</th>
+            <th>Khách hàng</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="orderTable">
+          <tr>
+            <td>1</td>
+            <td>2025-11-01</td>
+            <td>Nguyen Van A</td>
+            <td>22,550,000,000 VNĐ</td>
+            <td><span class="status Mới">Mới</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="openModal(1)">
+                Xem
+              </button>
+              <button
+                class="btn btn-sm btn-success"
+                onclick="openUpdateModal(1)"
+              >
+                Cập nhật
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="cancelOrder(1)">
+                Hủy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>2025-11-02</td>
+            <td>Tran Thi B</td>
+            <td>28,420,000,000 VNĐ</td>
+            <td><span class="status Đã_xử_lý">Đã xử lý</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="openModal(2)">
+                Xem
+              </button>
+              <button
+                class="btn btn-sm btn-success"
+                onclick="openUpdateModal(2)"
+              >
+                Cập nhật
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="cancelOrder(2)">
+                Hủy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>2025-11-03</td>
+            <td>Le Van C</td>
+            <td>15,200,000,000 VNĐ</td>
+            <td><span class="status Mới">Mới</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="openModal(3)">
+                Xem
+              </button>
+              <button
+                class="btn btn-sm btn-success"
+                onclick="openUpdateModal(3)"
+              >
+                Cập nhật
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="cancelOrder(3)">
+                Hủy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>2025-11-04</td>
+            <td>Pham Thi D</td>
+            <td>9,750,000,000 VNĐ</td>
+            <td><span class="status Đã_giao">Đã giao</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="openModal(4)">
+                Xem
+              </button>
+              <button
+                class="btn btn-sm btn-success"
+                onclick="openUpdateModal(4)"
+              >
+                Cập nhật
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="cancelOrder(4)">
+                Hủy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>2025-11-05</td>
+            <td>Hoang Van E</td>
+            <td>13,600,000,000 VNĐ</td>
+            <td><span class="status Hủy">Hủy</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="openModal(5)">
+                Xem
+              </button>
+              <button
+                class="btn btn-sm btn-success"
+                onclick="openUpdateModal(5)"
+              >
+                Cập nhật
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="cancelOrder(5)">
+                Hủy
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal chi tiết -->
+    <div id="modal">
+      <div id="modalBox">
+        <h5>Chi tiết đơn hàng</h5>
+        <div id="modalContent"></div>
+        <button class="close-btn" onclick="closeModal()">Đóng</button>
+        <button class="contact-btn" onclick="contactCustomer()">Liên hệ</button>
+      </div>
+    </div>
+
+    <!-- Modal cập nhật trạng thái -->
+    <div id="updateModal">
+      <div id="updateBox">
+        <h5>Cập nhật trạng thái</h5>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button class="update-btn-confirm" onclick="updateStatus('Mới')">
+            Mới
+          </button>
+          <button class="update-btn-confirm" onclick="updateStatus('Đã_xử_lý')">
+            Đã xử lý
+          </button>
+          <button class="update-btn-confirm" onclick="updateStatus('Đã_giao')">
+            Đã giao
+          </button>
+        </div>
+        <div style="margin-top: 12px">
+          <button class="close-btn" onclick="closeUpdateModal()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const orders = {
+        1: {
+          customer: "Nguyen Van A",
+          phone: "0901234567",
+          address: "123 Đường ABC, Quận 1, TP.HCM",
+          date: "2025-11-01",
+          total: "22,550,000,000 VNĐ",
+          status: "Mới",
+          items: [
+            { name: "Porsche 911", qty: 1, price: "11,500,000,000 VNĐ" },
+            { name: "Audi Q8", qty: 2, price: "4,500,000,000 VNĐ" },
+          ],
+        },
+        2: {
+          customer: "Tran Thi B",
+          phone: "0912345678",
+          address: "456 Đường XYZ, Quận 3, TP.HCM",
+          date: "2025-11-02",
+          total: "28,420,000,000 VNĐ",
+          status: "Đã_xử_lý",
+          items: [
+            { name: "Ferrari LaFerrari", qty: 1, price: "28,420,000,000 VNĐ" },
+          ],
+        },
+        3: {
+          customer: "Le Van C",
+          phone: "0923456789",
+          address: "789 Đường LMN, Quận 5, TP.HCM",
+          date: "2025-11-03",
+          total: "15,200,000,000 VNĐ",
+          status: "Mới",
+          items: [
+            {
+              name: "Lamborghini Aventador",
+              qty: 1,
+              price: "15,200,000,000 VNĐ",
+            },
+          ],
+        },
+        4: {
+          customer: "Pham Thi D",
+          phone: "0934567890",
+          address: "101 Đường QRS, Quận 7, TP.HCM",
+          date: "2025-11-04",
+          total: "9,750,000,000 VNĐ",
+          status: "Đã_giao",
+          items: [{ name: "McLaren 720S", qty: 1, price: "9,750,000,000 VNĐ" }],
+        },
+        5: {
+          customer: "Hoang Van E",
+          phone: "0945678901",
+          address: "202 Đường TUV, Quận 2, TP.HCM",
+          date: "2025-11-05",
+          total: "13,600,000,000 VNĐ",
+          status: "Hủy",
+          items: [
+            { name: "Range Rover Sport", qty: 1, price: "13,600,000,000 VNĐ" },
+          ],
+        },
+      };
+
+      let currentUpdateId = null;
+
+      function openModal(id) {
+        const o = orders[id];
+        let html = `<div class="detail"><strong>Mã đơn:</strong> ${id}</div>
+  <div class="detail"><strong>Khách hàng:</strong> ${o.customer}</div>
+  <div class="detail"><strong>Số điện thoại:</strong> ${o.phone}</div>
+  <div class="detail"><strong>Địa chỉ:</strong> ${o.address}</div>
+  <div class="detail"><strong>Ngày đặt:</strong> ${o.date}</div>
+  <div class="detail"><strong>Tổng tiền:</strong> ${o.total}</div>
+  <div class="detail"><strong>Trạng thái:</strong> <span class="status ${
+    o.status
+  }">${o.status.replace("_", " ")}</span></div>
+  <div class="detail"><strong>Chi tiết sản phẩm:</strong></div>`;
+        html += o.items
+          .map(
+            (i) =>
+              `<div class="detail">- ${i.name} - SL: ${i.qty} - Giá: ${i.price}</div>`
+          )
+          .join("");
+        document.getElementById("modalContent").innerHTML = html;
+        document.getElementById("modal").style.display = "flex";
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+      function cancelOrder(id) {
+        if (confirm("Bạn có chắc chắn muốn hủy đơn này không?")) {
+          alert("Đơn hàng đã được hủy!");
+        }
+      }
+      function contactCustomer() {
+        alert("Đang liên hệ tới khách hàng");
+      }
+
+      function openUpdateModal(id) {
+        currentUpdateId = id;
+        document.getElementById("updateModal").style.display = "flex";
+      }
+      function closeUpdateModal() {
+        document.getElementById("updateModal").style.display = "none";
+      }
+      function updateStatus(status) {
+        if (currentUpdateId) {
+          orders[currentUpdateId].status = status;
+          const row = document.querySelector(
+            `#orderTable tr:nth-child(${currentUpdateId}) td:nth-child(5) span`
+          );
+          row.textContent = status.replace("_", " ");
+          row.className = "status " + status;
+          closeUpdateModal();
+          alert("Cập nhật trạng thái thành công!");
+        }
+      }
+    </script>
+  </body>
+</html>

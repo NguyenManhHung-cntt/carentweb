@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-a: #0e0b0c;
+        --bg-b: #1a0f12;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.06);
+        --accent1: #800020;
+        --accent2: #a83240;
+        --accent3: #b53b50;
+        --input-bg: rgba(255, 255, 255, 0.04);
+        --muted: rgba(255, 255, 255, 0.75);
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: "Poppins", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: radial-gradient(
+            1200px 600px at 10% 20%,
+            rgba(128, 0, 32, 0.15),
+            transparent 10%
+          ),
+          radial-gradient(
+            1000px 400px at 90% 80%,
+            rgba(168, 50, 64, 0.12),
+            transparent 10%
+          ),
+          linear-gradient(
+            135deg,
+            var(--bg-a) 0%,
+            var(--bg-b) 35%,
+            #1c0e14 60%,
+            var(--bg-a) 100%
+          );
+      }
+      .bg-deco {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      .bg-deco::before,
+      .bg-deco::after {
+        content: "";
+        position: absolute;
+        filter: blur(80px);
+        opacity: 0.55;
+        transform: translateZ(0);
+      }
+      .bg-deco::before {
+        width: 420px;
+        height: 420px;
+        left: 6%;
+        top: 8%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(128, 0, 32, 0.5) 0%,
+          rgba(96, 0, 24, 0.4) 40%,
+          transparent 60%
+        );
+      }
+      .bg-deco::after {
+        width: 520px;
+        height: 520px;
+        right: 6%;
+        bottom: 6%;
+        background: radial-gradient(
+          circle at 60% 60%,
+          rgba(168, 50, 64, 0.5) 0%,
+          rgba(128, 0, 32, 0.35) 35%,
+          transparent 60%
+        );
+      }
+      .login-wrapper {
+        width: 100%;
+        max-width: 420px;
+        margin: auto;
+      }
+      .login-card {
+        position: relative;
+        border-radius: 18px;
+        padding: 36px 34px;
+        background: var(--card-bg);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(6, 4, 18, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px) saturate(120%);
+        color: var(--white);
+        overflow: hidden;
+      }
+      .login-card::before {
+        content: "";
+        position: absolute;
+        left: -30%;
+        top: -20%;
+        width: 160%;
+        height: 260px;
+        background: linear-gradient(
+          90deg,
+          rgba(128, 0, 32, 0.18),
+          rgba(168, 50, 64, 0.12),
+          rgba(181, 59, 80, 0.08)
+        );
+        transform: rotate(-12deg);
+        pointer-events: none;
+      }
+      .logo {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 95%;
+        max-width: 360px;
+        height: 96px;
+        margin: 0 auto 22px;
+        border-radius: 22px;
+        background: linear-gradient(
+          145deg,
+          rgba(128, 0, 32, 0.08),
+          rgba(168, 50, 64, 0.02)
+        );
+        box-shadow: 0 6px 18px rgba(128, 0, 32, 0.3),
+          0 0 20px rgba(168, 50, 64, 0.25),
+          inset 0 2px 6px rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        animation: floatLogo 5s ease-in-out infinite;
+      }
+      .logo img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        z-index: 2;
+        filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.2));
+      }
+      .logo::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 24px;
+        padding: 2px;
+        background: linear-gradient(
+          120deg,
+          var(--accent1),
+          var(--accent2),
+          var(--accent3),
+          var(--accent1)
+        );
+        background-size: 300% 300%;
+        animation: rotateBorder 6s linear infinite;
+        mask-image: linear-gradient(#fff 100%, #fff 100%);
+        mask-composite: exclude;
+      }
+      .logo::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: glare 3.5s ease-in-out infinite;
+        z-index: 3;
+      }
+
+      @keyframes floatLogo {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      @keyframes rotateBorder {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 300% 50%;
+        }
+      }
+      @keyframes glare {
+        0% {
+          left: -150%;
+          opacity: 0;
+        }
+        40% {
+          left: 120%;
+          opacity: 0.9;
+        }
+        100% {
+          left: 120%;
+          opacity: 0;
+        }
+      }
+      h2 {
+        text-align: center;
+        font-size: 20px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 2px;
+        color: var(--white);
+        text-transform: uppercase;
+      }
+      p.sub {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+      form {
+        margin-top: 6px;
+      }
+      .field {
+        position: relative;
+        margin: 12px 0;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 14px 44px 14px 44px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--input-bg);
+        color: var(--white);
+        font-size: 15px;
+        outline: none;
+        transition: all 0.22s ease;
+        box-shadow: 0 4px 10px rgba(3, 2, 8, 0.45);
+        backdrop-filter: blur(4px);
+      }
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 400;
+      }
+      input:focus {
+        box-shadow: 0 8px 28px rgba(168, 50, 64, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        border-color: rgba(128, 0, 32, 0.6);
+        transform: translateY(-1px);
+      }
+      .field .icon,
+      .field .eye {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.95;
+      }
+      .field .icon {
+        left: 12px;
+        width: 20px;
+        height: 20px;
+      }
+      .field .eye {
+        right: 12px;
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .row label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .row a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+      }
+      .row a:hover {
+        text-decoration: underline;
+        opacity: 0.95;
+      }
+      .btn {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        color: var(--white);
+        box-shadow: 0 10px 30px rgba(128, 0, 32, 0.14);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(128, 0, 32, 0.25);
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 0 8px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.06),
+          transparent
+        );
+      }
+      .social {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      .social button {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(2, 2, 6, 0.45);
+      }
+      @media (max-width: 420px) {
+        .login-card {
+          padding: 26px;
+        }
+        .logo {
+          width: 72px;
+          height: 72px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-deco" aria-hidden="true"></div>
+
+    <div class="login-wrapper">
+      <div class="login-card" role="main" aria-labelledby="title">
+        <div class="logo">
+          <img src="images/logo.png" alt="Carent Logo" />
+        </div>
+
+        <h2 id="title">Carent Admin</h2>
+        <p class="sub">Quản trị — Carent</p>
+
+        <form
+          action="admin/index-admin.html"
+          method="GET"
+          autocomplete="on"
+          onsubmit="return true;"
+        >
+          <div class="field">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="Tên đăng nhập"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Mật khẩu"
+              required
+            />
+            <div
+              class="eye"
+              onclick="togglePassword()"
+              title="Hiện/Ẩn mật khẩu"
+              aria-hidden="true"
+            >
+              <svg
+                id="eye-open"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg
+                id="eye-closed"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="display: none"
+              >
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6 0-10-7-10-7a19.86 19.86 0 0 1 5-4.94"
+                />
+                <path d="M1 1l22 22" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top: 8px">
+            <label
+              ><input
+                type="checkbox"
+                name="remember"
+                style="width: 14px; height: 14px; border-radius: 4px"
+              />
+              Ghi nhớ</label
+            >
+            <a href="#">Quên mật khẩu?</a>
+          </div>
+
+          <button class="btn" type="submit">Đăng nhập</button>
+
+          <div class="divider" aria-hidden="true">
+            <span style="font-size: 13px; color: rgba(255, 255, 255, 0.75)"
+              >Hoặc</span
+            >
+          </div>
+
+          <div class="social" aria-hidden="true">
+            <button
+              title="Đăng nhập bằng Google"
+              type="button"
+              aria-label="Google"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M21.6 12.227c0-.72-.064-1.41-.183-2.077H12v3.935h5.3c-.228 1.23-.92 2.275-1.966 2.97v2.458h3.17c1.855-1.712 2.98-4.226 2.98-7.286z"
+                  fill="#4285F4"
+                />
+                <path
+                  d="M12 23c2.97 0 5.463-.98 7.284-2.67l-3.17-2.457c-.88.588-2.01.94-4.114.94-3.16 0-5.84-2.13-6.792-4.99H2.89v2.54C4.7 20.81 8.06 23 12 23z"
+                  fill="#34A853"
+                />
+                <path
+                  d="M5.208 14.82A7.001 7.001 0 0 1 4.2 12c0-.98.17-1.92.47-2.82V6.64H2.89A11 11 0 0 0 1 12c0 1.88.43 3.66 1.2 5.24l3.01-2.42z"
+                  fill="#FBBC05"
+                />
+                <path
+                  d="M12 5.08c1.61 0 3.06.55 4.2 1.63L19.2 4.3C17.45 2.67 14.97 1.6 12 1.6 8.06 1.6 4.7 3.79 2.89 6.64l3.01 2.54C6.16 7.21 8.84 5.08 12 5.08z"
+                  fill="#EA4335"
+                />
+              </svg>
+            </button>
+
+            <button
+              title="Đăng nhập bằng GitHub"
+              type="button"
+              aria-label="GitHub"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.93 3.19 9.11 7.61 10.58.56.1.76-.24.76-.54 0-.27-.01-1-.02-1.95-3.09.68-3.74-1.5-3.74-1.5-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.66 1.23 3.31.94.1-.73.39-1.23.71-1.51-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.4.11-2.92 0 0 .95-.31 3.12 1.15a10.84 10.84 0 0 1 2.84-.38c.96.01 1.93.13 2.84.38 2.16-1.46 3.11-1.15 3.11-1.15.62 1.52.24 2.64.12 2.92.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.24-5.08 5.52.4.35.76 1.04.76 2.1 0 1.52-.01 2.75-.01 3.12 0 .3.2.65.77.54C20.06 20.86 23.25 16.68 23.25 11.75 23.25 5.48 18.27.5 12 .5z"
+                />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      function togglePassword() {
+        const pwd = document.getElementById("password");
+        const eyeOpen = document.getElementById("eye-open");
+        const eyeClosed = document.getElementById("eye-closed");
+        if (pwd.type === "password") {
+          pwd.type = "text";
+          eyeOpen.style.display = "none";
+          eyeClosed.style.display = "block";
+        } else {
+          pwd.type = "password";
+          eyeOpen.style.display = "block";
+          eyeClosed.style.display = "none";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông tin cá nhân - Carent</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+
+      main.container {
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+
+      h1.page-title {
+        text-align: center;
+        color: #660000;
+        margin-bottom: 30px;
+      }
+
+      .profile-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .profile-card h2 {
+        text-align: center;
+        color: #a10000;
+        margin-bottom: 20px;
+      }
+
+      .profile-info {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 15px 20px;
+        margin-bottom: 20px;
+      }
+
+      .profile-info label,
+      .profile-info span {
+        font-weight: bold;
+        color: #333;
+        align-self: center;
+      }
+
+      .profile-info span {
+        color: #555;
+      }
+
+      .profile-card button {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: #660000;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .profile-card button:hover {
+        background: #a10000;
+        transform: scale(1.05);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .profile-info {
+          grid-template-columns: 1fr;
+        }
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .modal-content {
+        background: #fff;
+        max-width: 500px;
+        margin: 80px auto;
+        padding: 25px 30px;
+        border-radius: 12px;
+        position: relative;
+      }
+
+      .modal-content h2 {
+        margin-bottom: 20px;
+        color: #660000;
+      }
+
+      .modal-content label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+        color: #660000;
+      }
+
+      .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 2px solid #a10000;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      .modal-content button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: #a10000;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .modal-content button:hover {
+        background: #660000;
+      }
+
+      .close {
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        color: #444;
+      }
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        min-width: 160px;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #000;
+        white-space: nowrap;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #f2f2f2;
+      }
+      .dropdown-content {
+        top: 100%;
+        left: 0;
+      }
+      .dropdown-content {
+        z-index: 1000;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="logo" onclick="location.href='login_index.html'">
+          <h1>CARENT</h1>
+        </div>
+        <nav class="nav">
+          <a href="login_index.html">Trang chủ</a>
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-car"></i> Danh mục xe
+            </button>
+            <div class="dropdown-content">
+              <a href="product_sedan.html">Sedan</a>
+              <a href="product_suv.html">SUV</a>
+              <a href="product_sport.html">Thể thao</a>
+              <a href="product_electric.html">Xe điện</a>
+              <a href="product_luxury.html">Xe sang</a>
+            </div>
+          </div>
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm xe..." />
+            <a class="btn" href="search.html">Tìm kiếm</a>
+          </div>
+        </nav>
+
+        <div class="header-right">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <i class="fa-solid fa-user"></i> Xin chào, Cao Thái Phương Thanh
+            </button>
+            <div class="dropdown-content">
+              <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử mua hàng
+              </a>
+              <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+              </a>
+            </div>
+          </div>
+
+          <button class="cart-btn" onclick="location.href='cart.html'">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Thông tin cá nhân</h1>
+
+      <div class="profile-card">
+        <h2 id="fullName">Cao Thái Phương Thanh</h2>
+        <div class="profile-info">
+          <label>ID:</label>
+          <span id="uid">C001</span>
+
+          <label>Họ:</label>
+          <span id="lastName">Cao</span>
+
+          <label>Tên:</label>
+          <span id="firstName">Thái Phương Thanh</span>
+
+          <label>Ngày sinh:</label>
+          <span id="dob">1990-01-01</span>
+
+          <label>Email:</label>
+          <span id="email">thanhcao@gmail.com</span>
+
+          <label>Số điện thoại:</label>
+          <span id="phone">0909 022 966</span>
+
+          <label>Địa chỉ:</label>
+          <span id="address"
+            >273 An Dương Vương, Phường Chợ Quán, TP. Hồ Chí Minh</span
+          >
+        </div>
+        <button id="editBtn">Chỉnh sửa thông tin</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2025 Carent - Website bán xe cao cấp. Mọi quyền được bảo lưu.
+      </p>
+      <p>
+        Liên hệ:
+        <a href="mailto:info@carent.vn" style="color: #ffd6d6"
+          >info@carent.vn</a
+        >
+      </p>
+    </footer>
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Chỉnh sửa thông tin</h2>
+        <form id="editForm">
+          <label>Mã khách hàng :</label>
+          <input type="text" id="editUID" value="C001" readonly />
+
+          <label>Họ :</label>
+          <input type="text" id="editLastName" />
+
+          <label>Tên :</label>
+          <input type="text" id="editFirstName" />
+
+          <label>Ngày sinh :</label>
+          <input type="date" id="editDOB" />
+
+          <label>Email :</label>
+          <input type="email" id="editEmail" />
+
+          <label>Số điện thoại :</label>
+          <input type="text" id="editPhone" />
+
+          <label>Địa chỉ :</label>
+          <input type="text" id="editAddress" />
+
+          <button type="submit">Cập nhật</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      const editBtn = document.getElementById("editBtn");
+      const modal = document.getElementById("editModal");
+
+      editBtn.addEventListener("click", () => {
+        document.getElementById("editUID").value =
+          document.getElementById("uid").innerText;
+        document.getElementById("editLastName").value =
+          document.getElementById("lastName").innerText;
+        document.getElementById("editFirstName").value =
+          document.getElementById("firstName").innerText;
+        document.getElementById("editDOB").value =
+          document.getElementById("dob").innerText;
+        document.getElementById("editEmail").value =
+          document.getElementById("email").innerText;
+        document.getElementById("editPhone").value =
+          document.getElementById("phone").innerText;
+        document.getElementById("editAddress").value =
+          document.getElementById("address").innerText;
+
+        modal.style.display = "block";
+      });
+
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      document.getElementById("editForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Thông tin đã được cập nhật ");
+        closeModal();
+      });
+      const carMenuBtn = document.querySelector("nav .dropdown .dropbtn");
+      carMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.location.href = "product.html";
+      });
+      const video = document.getElementById("heroVideo");
+      video.addEventListener("dblclick", () => {
+        video.muted = !video.muted;
+      });
+      function buyNow(id) {
+        addToCart(id);
+        window.location.href = "checkout.html";
+      }
+      function logout() {
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
